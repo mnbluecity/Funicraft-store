@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | FurniCraft</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <style>
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            margin-top: 32px;
+        }
+
+        .checkout-box {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .checkout-step-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-yellow);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            height: 44px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 0 14px;
+            font-size: 0.9375rem;
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 0 3px rgba(244, 197, 66, 0.2);
+        }
+
+        /* Payment Method Radio Options */
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .payment-option-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .payment-option-card:hover {
+            border-color: #D1D5DB;
+            background: var(--bg-secondary);
+        }
+
+        .payment-option-card input[type="radio"]:checked + .payment-option-info {
+            font-weight: 700;
+        }
+
+        .checkout-item-compact {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .checkout-item-compact:last-child {
+            border-bottom: none;
+        }
+
+        .checkout-item-thumb {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        @media (max-width: 992px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="brand-logo">
+                <span class="brand-icon">F</span>
+                <span>Furni<span class="text-yellow">Craft</span></span>
+            </a>
+
+            <div style="font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+                <span>🔒 256-Bit SSL Encrypted Checkout</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 24px 80px;">
+        <h1 style="font-family: var(--font-serif); font-size: 2.25rem;">Secure Checkout</h1>
+        <p style="color: var(--text-secondary); margin-top: 6px;">Connected to FurniCraft Backend Database System.</p>
+
+        <form id="checkout-form" class="checkout-layout">
+            <!-- Left Column: Delivery & Payment Details -->
+            <div>
+                <!-- Step 1: Customer & Delivery Address -->
+                <div class="checkout-box">
+                    <h2 class="checkout-step-title">
+                        <span class="step-num">1</span>
+                        <span>Delivery Destination</span>
+                    </h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="cust-name">Full Name *</label>
+                            <input type="text" id="cust-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cust-phone">Phone Number *</label>
+                            <input type="tel" id="cust-phone" class="form-input" placeholder="10-digit mobile number" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="cust-email">Email Address *</label>
+                            <input type="email" id="cust-email" class="form-input" placeholder="name@example.com" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label" for="cust-address">Street Address / House No. *</label>
+                            <input type="text" id="cust-address" class="form-input" placeholder="Apartment, street name, locality" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cust-city">City *</label>
+                            <input type="text" id="cust-city" class="form-input" placeholder="e.g. Pune" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cust-state">State / Union Territory *</label>
+                            <select id="cust-state" class="form-input" required>
+                                <option value="" disabled selected>Select your state</option>
+                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                <option value="Assam">Assam</option>
+                                <option value="Bihar">Bihar</option>
+                                <option value="Chhattisgarh">Chhattisgarh</option>
+                                <option value="Goa">Goa</option>
+                                <option value="Gujarat">Gujarat</option>
+                                <option value="Haryana">Haryana</option>
+                                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                <option value="Jharkhand">Jharkhand</option>
+                                <option value="Karnataka">Karnataka</option>
+                                <option value="Kerala">Kerala</option>
+                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                <option value="Maharashtra">Maharashtra</option>
+                                <option value="Manipur">Manipur</option>
+                                <option value="Meghalaya">Meghalaya</option>
+                                <option value="Mizoram">Mizoram</option>
+                                <option value="Nagaland">Nagaland</option>
+                                <option value="Odisha">Odisha</option>
+                                <option value="Punjab">Punjab</option>
+                                <option value="Rajasthan">Rajasthan</option>
+                                <option value="Sikkim">Sikkim</option>
+                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                <option value="Telangana">Telangana</option>
+                                <option value="Tripura">Tripura</option>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Uttarakhand">Uttarakhand</option>
+                                <option value="West Bengal">West Bengal</option>
+                                <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                                <option value="Chandigarh">Chandigarh</option>
+                                <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                <option value="Ladakh">Ladakh</option>
+                                <option value="Lakshadweep">Lakshadweep</option>
+                                <option value="Puducherry">Puducherry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cust-pincode">Pincode *</label>
+                            <input type="text" id="cust-pincode" class="form-input" placeholder="6-digit PIN code" required>
+                        </div>
+                    </div>
+                    <div id="shipping-state-notice" style="margin-top: 14px; font-size: 0.8125rem; padding: 10px 14px; border-radius: var(--radius-sm); display: none;"></div>
+                </div>
+
+                <!-- Step 2: Payment Method -->
+                <div class="checkout-box">
+                    <h2 class="checkout-step-title">
+                        <span class="step-num">2</span>
+                        <span>Payment Method</span>
+                    </h2>
+
+                    <div id="payment-options-container" class="payment-options">
+                        <!-- Populated dynamically by checkout.js based on admin settings -->
+                    </div>
+
+                    <!-- UPI Details Box (Shown when UPI is selected) -->
+                    <div id="upi-checkout-details" style="display: none; margin-top: 18px; padding: 20px; border: 1px dashed var(--border-light); border-radius: var(--radius-sm); background: #FAF9F6; text-align: center;">
+                        <h4 style="font-weight: 700; font-size: 0.9375rem; margin-bottom: 8px;">Scan Store QR to Pay via Any UPI App</h4>
+                        <p id="upi-instructions-text" style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 14px;">Scan with GPay, PhonePe, Paytm or BHIM UPI.</p>
+                        <div style="width: 160px; height: 160px; margin: 0 auto 12px; background: #fff; padding: 6px; border: 1px solid var(--border-light); border-radius: 6px;">
+                            <img id="upi-checkout-qr" src="" alt="UPI QR Code" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <div style="font-size: 0.875rem;">
+                            UPI ID: <strong id="upi-checkout-vpa" style="color: var(--text-primary); user-select: all;">furnicraft@icici</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div>
+                <aside class="checkout-box" style="position: sticky; top: 100px;">
+                    <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light);">
+                        Order Summary
+                    </h3>
+
+                    <div id="checkout-items-list" style="max-height: 280px; overflow-y: auto; margin-bottom: 20px;">
+                        <!-- Items rendered by checkout.js -->
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Items Subtotal</span>
+                        <span id="checkout-subtotal" style="font-weight: 600;">₹0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>State Delivery</span>
+                        <span id="checkout-shipping" style="font-weight: 600; color: #10B981;">FREE</span>
+                    </div>
+
+                    <div id="checkout-cod-row" class="summary-row" style="display: none;">
+                        <span>COD Convenience Fee</span>
+                        <span id="checkout-cod-fee" style="font-weight: 600;">₹0</span>
+                    </div>
+
+                    <div id="checkout-discount-row" class="summary-row" style="display: none; color: #DC2626;">
+                        <span>Promotional Discount</span>
+                        <span id="checkout-discount" style="font-weight: 600;">-₹0</span>
+                    </div>
+
+                    <div class="summary-row" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-light); font-size: 1.25rem; font-weight: 800;">
+                        <span>Total Due</span>
+                        <span id="checkout-total">₹0</span>
+                    </div>
+
+                    <button type="submit" id="place-order-btn" class="btn btn-primary btn-lg btn-block" style="margin-top: 24px;">
+                        Place Order & Pay
+                    </button>
+
+                    <p style="font-size: 0.75rem; color: #9CA3AF; text-align: center; margin-top: 14px;">
+                        By clicking Place Order, your order will be created and processed through our actual backend database.
+                    </p>
+                </aside>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center" style="font-size: 0.875rem;">
+            © 2026 FurniCraft Furniture Co. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/checkout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            CheckoutPage.init();
+        });
+    </script>
+</body>
+</html>

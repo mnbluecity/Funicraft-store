@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy | FurniCraft</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <style>
+        .policy-container {
+            max-width: 1040px;
+            margin: 40px auto 80px;
+            padding: 0 24px;
+        }
+
+        .policy-header-card {
+            background: var(--bg-cream, #FFF9E8);
+            border: 1px solid rgba(244, 197, 66, 0.35);
+            border-radius: var(--radius-lg, 16px);
+            padding: 36px 40px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .policy-breadcrumb {
+            font-size: 0.8125rem;
+            color: var(--text-secondary, #6B7280);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .policy-breadcrumb a {
+            color: var(--text-primary, #262626);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .policy-breadcrumb a:hover {
+            color: var(--primary-yellow, #F4C542);
+        }
+
+        .policy-title {
+            font-family: var(--font-serif, 'Playfair Display', serif);
+            font-size: 2.25rem;
+            color: var(--text-primary, #262626);
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+
+        .policy-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.8125rem;
+            color: var(--text-secondary, #6B7280);
+            flex-wrap: wrap;
+        }
+
+        .policy-meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-light, #E5E7EB);
+            border-radius: var(--radius-full, 9999px);
+            padding: 4px 12px;
+            font-weight: 600;
+            color: var(--text-primary, #262626);
+        }
+
+        /* Policy quick switcher tabs */
+        .policy-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border-light, #E5E7EB);
+            scrollbar-width: thin;
+        }
+
+        .policy-tab-link {
+            white-space: nowrap;
+            padding: 8px 18px;
+            border-radius: var(--radius-full, 9999px);
+            background: var(--bg-secondary, #F7F7F5);
+            color: var(--text-secondary, #6B7280);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .policy-tab-link:hover {
+            background: #E5E7EB;
+            color: var(--text-primary, #262626);
+        }
+
+        .policy-tab-link.active {
+            background: var(--primary-yellow, #F4C542);
+            color: #111111;
+            border-color: var(--primary-yellow, #F4C542);
+        }
+
+        /* Rich Content Styling */
+        .policy-body-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-light, #E5E7EB);
+            border-radius: var(--radius-lg, 16px);
+            padding: 44px 48px;
+            box-shadow: var(--shadow-sm);
+            line-height: 1.8;
+            color: var(--text-primary, #262626);
+            font-size: 1rem;
+        }
+
+        .policy-body-card h2 {
+            font-family: var(--font-serif, 'Playfair Display', serif);
+            font-size: 1.45rem;
+            color: #1E293B;
+            margin-top: 32px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-subtle, #F3F4F6);
+        }
+
+        .policy-body-card h2:first-child {
+            margin-top: 0;
+        }
+
+        .policy-body-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1E293B;
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+
+        .policy-body-card p {
+            margin-bottom: 16px;
+            color: #334155;
+        }
+
+        .policy-body-card ul, .policy-body-card ol {
+            margin: 14px 0 20px 24px;
+            color: #334155;
+        }
+
+        .policy-body-card li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .policy-body-card strong {
+            color: #0F172A;
+        }
+
+        .policy-notice {
+            background: #EFF6FF;
+            border-left: 4px solid #3B82F6;
+            padding: 14px 18px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            font-size: 0.875rem;
+            color: #1E40AF;
+        }
+
+        .policy-unpublished-banner {
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            color: #92400E;
+            padding: 24px;
+            border-radius: var(--radius-md, 10px);
+            text-align: center;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .policy-header-card {
+                padding: 24px 20px;
+            }
+            .policy-body-card {
+                padding: 28px 20px;
+            }
+            .policy-title {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div>
+                <span>✨ Enjoy Free Delivery across India on all orders above ₹15,000!</span>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="/pages/contact.html">📞 Customer Care: 1800-200-FURNI</a>
+                <a href="/pages/about.html">Showrooms</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="brand-logo">
+                <span class="brand-icon">F</span>
+                <span>Furni<span class="text-yellow">Craft</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/pages/products.html" class="nav-link">Shop</a>
+                <a href="/pages/about.html" class="nav-link">About Us</a>
+                <a href="/pages/contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/pages/wishlist.html" class="action-icon-btn" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="badge-count wishlist-badge">0</span>
+                </a>
+                <a href="/pages/cart.html" class="action-icon-btn" title="Shopping Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge-count cart-badge">0</span>
+                </a>
+                <button type="button" id="user-menu-btn" class="user-menu-btn">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Policy Content -->
+    <main class="policy-container">
+        <!-- Breadcrumb & Header Card -->
+        <div class="policy-header-card">
+            <div class="policy-breadcrumb">
+                <a href="/">Home</a>
+                <span>/</span>
+                <span>Customer Care</span>
+                <span>/</span>
+                <span id="policy-breadcrumb-current" style="color: var(--text-primary); font-weight: 600;">Policy</span>
+            </div>
+
+            <h1 class="policy-title" id="policy-heading">Loading Policy...</h1>
+
+            <div class="policy-meta">
+                <div class="policy-meta-pill">
+                    <span>📅</span>
+                    <span id="policy-last-updated">Last Updated: Recently</span>
+                </div>
+                <div class="policy-meta-pill">
+                    <span>⚖️</span>
+                    <span>Official Company Terms</span>
+                </div>
+                <div class="policy-meta-pill" style="background: #F0FDF4; border-color: #BBF7D0; color: #166534;">
+                    <span>✓</span>
+                    <span>100% Transparent</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Policy Navigation Switcher -->
+        <div class="policy-tabs" id="policy-tabs-bar">
+            <a href="/store-policy" class="policy-tab-link" data-policy="store-policy">Store Policy</a>
+            <a href="/terms-of-service" class="policy-tab-link" data-policy="terms-of-service">Terms of Service</a>
+            <a href="/refund-policy" class="policy-tab-link" data-policy="refund-policy">Refund & Cancellation</a>
+            <a href="/shipping-policy" class="policy-tab-link" data-policy="shipping-policy">Shipping & Delivery</a>
+            <a href="/privacy-policy" class="policy-tab-link" data-policy="privacy-policy">Privacy Policy</a>
+        </div>
+
+        <!-- Policy Rich Text Body Card -->
+        <div class="policy-body-card" id="policy-content-area">
+            <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                Loading policy details from secure server...
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>Furni<span class="text-yellow">Craft</span></h3>
+                    <p>
+                        Elevating Indian living spaces through timeless furniture craftsmanship, solid hardwoods, and functional minimalist aesthetics.
+                    </p>
+                    <div class="footer-contact-details" style="font-size: 0.875rem; color: #D1D5DB;">
+                        📍 Ground Floor Showroom & Warehouse Yard<br>
+                        📞 Support: +91 98765 43210<br>
+                        ✉️ support@furnicraft.in
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Shop Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="/pages/products.html?category=Living Room">Living Room</a></li>
+                        <li><a href="/pages/products.html?category=Bedroom">Bedroom Sets</a></li>
+                        <li><a href="/pages/products.html?category=Dining Room">Dining Tables</a></li>
+                        <li><a href="/pages/products.html?category=Office Furniture">Office Desks & Chairs</a></li>
+                        <li><a href="/pages/products.html?category=Outdoor Furniture">Outdoor & Patio</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Company & Policies</h4>
+                    <ul class="footer-links">
+                        <li><a href="/store-policy">Store Policy</a></li>
+                        <li><a href="/terms-of-service">Terms of Service</a></li>
+                        <li><a href="/refund-policy">Refund & Cancellation</a></li>
+                        <li><a href="/shipping-policy">Shipping & Delivery</a></li>
+                        <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        <li><a href="/pages/about.html">About FurniCraft</a></li>
+                        <li><a href="/pages/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- App Download Area (Dynamic) -->
+                <div id="footer-app-download-col">
+                    <h4 class="footer-heading" id="footer-app-title">Get Our Mobile App</h4>
+                    <p id="footer-app-desc" style="font-size: 0.875rem; margin-bottom: 16px; color: #94A3B8;">
+                        Shop handcrafted furniture collections on your smartphone.
+                    </p>
+                    <div id="footer-app-badges" style="display: flex; flex-direction: column; gap: 10px;">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>
+                    © 2026 FurniCraft Furniture Co. All Rights Reserved. Fully integrated with backend database.
+                </div>
+                <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                    <a href="/privacy-policy">Privacy</a>
+                    <a href="/terms-of-service">Terms</a>
+                    <a href="/refund-policy">Refunds</a>
+                    <a href="/shipping-policy">Shipping</a>
+                    <a href="/store-policy">Store Policy</a>
+                    <a href="/admin" style="font-weight: 700; color: var(--primary-yellow);">🔒 Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="/assets/js/main.js"></script>
+    <script>
+        function getPolicyKey() {
+            // First check query string ?policy=...
+            const urlParams = new URLSearchParams(window.location.search);
+            const queryKey = urlParams.get('policy');
+            if (queryKey) return queryKey;
+
+            // Otherwise check path e.g. /store-policy or /terms-of-service
+            let path = window.location.pathname.replace(/^\/pages\//, '').replace(/^\//, '').replace('.html', '');
+            if (path && path !== 'policy') {
+                return path;
+            }
+            return 'store-policy';
+        }
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return 'Recently';
+            try {
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return dateStr;
+                return d.toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            } catch (e) {
+                return dateStr;
+            }
+        }
+
+        async function loadPolicy() {
+            const key = getPolicyKey();
+
+            // Set active class on tab
+            document.querySelectorAll('.policy-tab-link').forEach(link => {
+                if (link.getAttribute('data-policy') === key) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            try {
+                const res = await fetch(`/api/policies/${encodeURIComponent(key)}`);
+                const data = await res.json();
+
+                if (data.success && data.policy) {
+                    const p = data.policy;
+                    document.title = `${p.title} | FurniCraft`;
+                    document.getElementById('policy-heading').textContent = p.title;
+                    document.getElementById('policy-breadcrumb-current').textContent = p.title;
+                    document.getElementById('policy-last-updated').textContent = `Last Updated: ${formatDisplayDate(p.updated_at)}`;
+
+                    const bodyEl = document.getElementById('policy-content-area');
+                    if (p.is_published) {
+                        bodyEl.innerHTML = p.content_html;
+                    } else {
+                        bodyEl.innerHTML = `
+                            <div class="policy-unpublished-banner">
+                                <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 8px;">📋 Policy Under Periodic Review</h3>
+                                <p style="margin: 0;">This policy is currently undergoing regular scheduled review and updates. Please check back shortly or contact our 24/7 customer care team at <strong>support@furnicraft.in</strong> for assistance.</p>
+                            </div>
+                        `;
+                    }
+                } else {
+                    document.getElementById('policy-heading').textContent = 'Policy Not Found';
+                    document.getElementById('policy-content-area').innerHTML = `
+                        <p style="color: var(--text-secondary); text-align: center; padding: 24px;">
+                            The requested policy could not be found or has been moved.
+                        </p>
+                    `;
+                }
+            } catch (e) {
+                console.error('Error loading policy:', e);
+                document.getElementById('policy-heading').textContent = 'Error Loading Policy';
+                document.getElementById('policy-content-area').innerHTML = `
+                    <p style="color: red; text-align: center; padding: 24px;">
+                        Unable to connect to policy server. Please refresh or try again later.
+                    </p>
+                `;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadPolicy);
+    </script>
+</body>
+</html>
