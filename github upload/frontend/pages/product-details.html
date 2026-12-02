@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | FurniCraft</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    <style>
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            margin-top: 36px;
+        }
+
+        .gallery-box {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .main-gallery-img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            gap: 12px;
+        }
+
+        .gallery-thumb {
+            width: 90px;
+            height: 90px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0.7;
+            transition: all var(--transition-fast);
+        }
+
+        .gallery-thumb:hover, .gallery-thumb.active {
+            border-color: var(--primary-yellow);
+            opacity: 1;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            font-size: 0.9375rem;
+        }
+
+        .specs-table tr {
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .specs-table td {
+            padding: 12px 0;
+        }
+
+        .specs-table td:first-child {
+            color: var(--text-secondary);
+            font-weight: 500;
+            width: 35%;
+        }
+
+        .specs-table td:last-child {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .delivery-perks {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .perk-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 992px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .main-gallery-img {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div>
+                <span>✨ Enjoy Free Delivery across India on all orders above ₹15,000!</span>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <a href="/pages/contact.html">📞 Customer Care: 1800-200-FURNI</a>
+                <a href="/pages/about.html">Showrooms</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="brand-logo">
+                <span class="brand-icon">F</span>
+                <span>Furni<span class="text-yellow">Craft</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/pages/products.html" class="nav-link active">Shop</a>
+                <a href="/pages/about.html" class="nav-link">About Us</a>
+                <a href="/pages/contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <form id="header-search-form" class="search-form">
+                <input type="text" class="search-input" placeholder="Search furniture...">
+                <button type="submit" class="search-btn">🔍</button>
+            </form>
+
+            <div class="nav-actions">
+                <a href="/pages/wishlist.html" class="action-icon-btn" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="badge-count wishlist-badge">0</span>
+                </a>
+
+                <a href="/pages/cart.html" class="action-icon-btn" title="Shopping Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge-count cart-badge">0</span>
+                </a>
+
+                <button type="button" id="user-menu-btn" class="user-menu-btn">Login</button>
+                <button type="button" id="mobile-toggle" class="mobile-toggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container" style="padding-bottom: 80px;">
+        <!-- Breadcrumb -->
+        <div id="product-breadcrumb" class="breadcrumb" style="margin-top: 24px;">
+            <a href="/">Home</a> / <a href="/pages/products.html">Shop</a> / <span id="bc-product-name">Loading...</span>
+        </div>
+
+        <!-- Product Details Main Area -->
+        <div id="product-main-container">
+            <div style="text-align: center; padding: 100px 0;">
+                <div style="display: inline-block; width: 44px; height: 44px; border: 3px solid #E5E7EB; border-top-color: #F4C542; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+                <p style="margin-top: 14px; color: #6B7280;">Loading verified product details...</p>
+            </div>
+        </div>
+
+        <!-- Customer Reviews for this product -->
+        <section id="product-reviews-section" style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border-light); display: none;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 24px;">Customer Reviews & Ratings</h3>
+            <div id="product-reviews-grid" class="reviews-grid"></div>
+        </section>
+
+        <!-- Related Products Section -->
+        <section id="related-section" style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border-light); display: none;">
+            <div class="flex-between" style="margin-bottom: 24px;">
+                <h3 style="font-family: var(--font-serif); font-size: 1.75rem;">You Might Also Like</h3>
+                <a href="/pages/products.html" class="btn btn-sm btn-outline">Explore More</a>
+            </div>
+            <div id="related-products-grid" class="products-grid"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center" style="font-size: 0.875rem;">
+            © 2026 FurniCraft Furniture Co. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/products.js"></script>
+    <script>
+        let currentProduct = null;
+        let selectedQty = 1;
+
+        async function loadProductDetails() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            if (!id) {
+                window.location.href = '/pages/products.html';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/products/${id}`);
+                const data = await res.json();
+
+                if (!data.success || !data.product) {
+                    document.getElementById('product-main-container').innerHTML = `
+                        <div style="text-align: center; padding: 80px 20px;">
+                            <h2>Product Not Found</h2>
+                            <p style="color: #6B7280; margin: 12px 0 24px;">The furniture piece you requested could not be found.</p>
+                            <a href="/pages/products.html" class="btn btn-primary">Browse Catalogue</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                currentProduct = data.product;
+                renderProduct(data.product);
+
+                // Render Reviews
+                if (data.reviews && data.reviews.length > 0) {
+                    const revSection = document.getElementById('product-reviews-section');
+                    const revGrid = document.getElementById('product-reviews-grid');
+                    revSection.style.display = 'block';
+                    revGrid.innerHTML = data.reviews.map(r => `
+                        <div class="review-card">
+                            <div class="review-header">
+                                <span class="stars">${'★'.repeat(r.rating)}</span>
+                                <span style="font-size: 0.8125rem; color: #9CA3AF;">${r.review_date}</span>
+                            </div>
+                            <h4 class="review-title">${r.review_title || 'Excellent Choice'}</h4>
+                            <p class="review-text">${r.review_text}</p>
+                            <div class="reviewer-info">
+                                <div class="reviewer-avatar">${r.customer_name.charAt(0)}</div>
+                                <div>
+                                    <div class="reviewer-name">${r.customer_name}</div>
+                                    <div class="reviewer-location">${r.customer_city || 'Verified Owner'}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                // Render Related
+                if (data.related && data.related.length > 0) {
+                    const relSection = document.getElementById('related-section');
+                    const relGrid = document.getElementById('related-products-grid');
+                    relSection.style.display = 'block';
+                    relGrid.innerHTML = data.related.map(p => ProductsPage.renderProductCard(p)).join('');
+                }
+
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderProduct(p) {
+            document.title = `${p.product_name} | FurniCraft`;
+            document.getElementById('bc-product-name').textContent = p.product_name;
+
+            const isWish = Wishlist.has(p.product_id);
+            const inStock = p.stock_quantity > 0;
+            const stockBadge = inStock 
+                ? `<span class="badge badge-green">In Stock (${p.stock_quantity} available)</span>`
+                : `<span class="badge badge-red">Out of Stock</span>`;
+
+            const originalPriceHtml = p.original_price && p.original_price > p.price
+                ? `<span class="original-price" style="font-size: 1.125rem;">${formatPrice(p.original_price)}</span>`
+                : '';
+
+            const discountBadgeHtml = p.discount_pct > 0
+                ? `<span class="badge-discount" style="font-size: 0.8125rem; padding: 4px 10px;">Save ${p.discount_pct}%</span>`
+                : '';
+
+            const secondaryThumb = p.secondary_image_url ? `
+                <img src="${p.secondary_image_url}" class="gallery-thumb" onclick="swapMainImage(this.src)" onerror="handleImgError(this)">
+            ` : '';
+
+            const html = `
+                <div class="details-grid">
+                    <!-- Gallery Box -->
+                    <div class="gallery-box">
+                        <img id="main-view-img" src="${p.image_url}" alt="${p.product_name}" class="main-gallery-img" onerror="handleImgError(this)">
+                        <div class="gallery-thumbs">
+                            <img src="${p.image_url}" class="gallery-thumb active" onclick="swapMainImage(this.src)" onerror="handleImgError(this)">
+                            ${secondaryThumb}
+                        </div>
+                    </div>
+
+                    <!-- Product Info Box -->
+                    <div class="product-info-panel">
+                        <span class="section-tag" style="margin-bottom: 8px;">${p.category_name}</span>
+                        <h1 style="font-family: var(--font-serif); font-size: 2.25rem; line-height: 1.25; margin-bottom: 12px;">${p.product_name}</h1>
+                        
+                        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px;">
+                            <div class="product-rating" style="margin-bottom: 0;">
+                                <span class="stars" style="font-size: 1.125rem;">★</span>
+                                <span style="font-weight: 700; font-size: 1rem;">${p.rating || '4.8'}</span>
+                                <span class="review-cnt">(${p.review_count || 12} verified reviews)</span>
+                            </div>
+                            <div>•</div>
+                            <div>${stockBadge}</div>
+                        </div>
+
+                        <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;">
+                            <span class="current-price" style="font-size: 2rem;">${formatPrice(p.price)}</span>
+                            ${originalPriceHtml}
+                            ${discountBadgeHtml}
+                        </div>
+
+                        <p style="color: var(--text-secondary); line-height: 1.7; font-size: 1.0625rem; margin-bottom: 24px;">
+                            ${p.description}
+                        </p>
+
+                        <!-- Specifications Table -->
+                        <table class="specs-table">
+                            <tbody>
+                                <tr>
+                                    <td>Primary Material</td>
+                                    <td>${p.material || 'Seasoned Solid Hardwood'}</td>
+                                </tr>
+                                <tr>
+                                    <td>Color & Finish</td>
+                                    <td>${p.color || 'Natural Warm Wood'}</td>
+                                </tr>
+                                <tr>
+                                    <td>Dimensions</td>
+                                    <td>${p.dimensions || 'Standard Ergonomic'}</td>
+                                </tr>
+                                <tr>
+                                    <td>Unit of Measure</td>
+                                    <td>${p.unit || 'Piece'}</td>
+                                </tr>
+                                <tr>
+                                    <td>Warranty</td>
+                                    <td>10-Year Comprehensive Wood Warranty</td>
+                                </tr>
+                                <tr>
+                                    <td>Assembly</td>
+                                    <td>Complimentary White-Glove Installation</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Purchase Actions -->
+                        <div style="display: flex; gap: 16px; align-items: center; margin-top: 32px; flex-wrap: wrap;">
+                            <div class="qty-control" style="height: 48px; border: 1px solid var(--border-light); border-radius: var(--radius-md); display: flex; align-items: center; background: #FFFFFF;">
+                                <button type="button" class="qty-btn" onclick="updateDetailQty(-1)" style="width: 44px; height: 100%; border: none; background: none; font-size: 1.25rem; cursor: pointer;">-</button>
+                                <span id="detail-qty-display" style="width: 40px; text-align: center; font-weight: 700;">1</span>
+                                <button type="button" class="qty-btn" onclick="updateDetailQty(1)" style="width: 44px; height: 100%; border: none; background: none; font-size: 1.25rem; cursor: pointer;">+</button>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-lg" style="flex: 1;" onclick="handleAddToCart()" ${!inStock ? 'disabled' : ''}>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="9" cy="21" r="1"></circle>
+                                    <circle cx="20" cy="21" r="1"></circle>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                </svg>
+                                Add to Cart
+                            </button>
+
+                            <button type="button" id="detail-wishlist-btn" class="wishlist-btn ${isWish ? 'active' : ''}" 
+                                    style="position: static; width: 48px; height: 48px; font-size: 1.25rem;"
+                                    onclick="handleToggleWishlist()" title="Save to wishlist">
+                                ♥
+                            </button>
+                        </div>
+
+                        <!-- Delivery Perks -->
+                        <div class="delivery-perks">
+                            <div class="perk-item">
+                                <span>🚚</span>
+                                <span><strong>Fast Reliable Dispatch:</strong> Delivered directly to your home within 7 to 10 days.</span>
+                            </div>
+                            <div class="perk-item">
+                                <span>🛡️</span>
+                                <span><strong>Damage-Free Protection:</strong> Multi-layer corrugated packaging with full transit insurance.</span>
+                            </div>
+                            <div class="perk-item">
+                                <span>🔄</span>
+                                <span><strong>Easy Returns:</strong> 10-day replacement policy in case of any manufacturing variance.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('product-main-container').innerHTML = html;
+        }
+
+        function swapMainImage(src) {
+            const mainImg = document.getElementById('main-view-img');
+            if (mainImg) mainImg.src = src;
+            document.querySelectorAll('.gallery-thumb').forEach(t => {
+                if (t.src === src) t.classList.add('active');
+                else t.classList.remove('active');
+            });
+        }
+
+        function updateDetailQty(delta) {
+            if (!currentProduct) return;
+            const newQty = selectedQty + delta;
+            if (newQty >= 1 && newQty <= currentProduct.stock_quantity) {
+                selectedQty = newQty;
+                document.getElementById('detail-qty-display').textContent = selectedQty;
+            }
+        }
+
+        function handleAddToCart() {
+            if (!currentProduct) return;
+            Cart.add(currentProduct, selectedQty);
+        }
+
+        function handleToggleWishlist() {
+            if (!currentProduct) return;
+            const added = Wishlist.toggle(currentProduct);
+            const btn = document.getElementById('detail-wishlist-btn');
+            if (btn) {
+                if (added) btn.classList.add('active');
+                else btn.classList.remove('active');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+</body>
+</html>
