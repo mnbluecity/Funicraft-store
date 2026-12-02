@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FurniCraft Management Suite</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Admin Styling -->
+    <link rel="stylesheet" href="/admin/assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout admin-wrapper">
+    <!-- Backdrop for mobile/tablet sidebar -->
+    <div id="admin-sidebar-backdrop" class="admin-sidebar-backdrop" onclick="AdminApp.closeSidebar()"></div>
+
+    <!-- ========================================================
+         SIDEBAR NAVIGATION
+         ======================================================== -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-brand">
+            <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+                <div class="brand-badge">F</div>
+                <div class="brand-text">
+                    <h2>FurniCraft</h2>
+                    <span>ADMIN PANEL</span>
+                </div>
+            </div>
+            <button type="button" id="admin-sidebar-close" class="admin-sidebar-close-btn" onclick="AdminApp.closeSidebar()" aria-label="Close Navigation Sidebar">✕</button>
+        </div>
+
+        <nav class="sidebar-menu">
+            <div class="menu-category-title">Core Business</div>
+            <button class="nav-item active" data-view="overview">
+                <span class="nav-item-icon">📊</span>
+                <span>Dashboard Overview</span>
+            </button>
+            <button class="nav-item" data-view="products">
+                <span class="nav-item-icon">🛋️</span>
+                <span>Product Catalogue</span>
+            </button>
+            <button class="nav-item" data-view="categories">
+                <span class="nav-item-icon">📁</span>
+                <span>Categories</span>
+            </button>
+            <button class="nav-item" data-view="orders">
+                <span class="nav-item-icon">📦</span>
+                <span>Orders Management</span>
+            </button>
+            <button class="nav-item" data-view="customers">
+                <span class="nav-item-icon">👥</span>
+                <span>Customer Registry</span>
+            </button>
+
+            <div class="menu-category-title">Store Customizer</div>
+            <button class="nav-item" data-view="settings">
+                <span class="nav-item-icon">🏷️</span>
+                <span>Identity & Logo</span>
+            </button>
+            <button class="nav-item" data-view="hero">
+                <span class="nav-item-icon">🖼️</span>
+                <span>Hero Banner</span>
+            </button>
+            <button class="nav-item" data-view="theme">
+                <span class="nav-item-icon">🎨</span>
+                <span>Theme & Colors</span>
+            </button>
+            <button class="nav-item" data-view="about">
+                <span class="nav-item-icon">ℹ️</span>
+                <span>About Us Editor</span>
+            </button>
+            <button class="nav-item" data-view="contact">
+                <span class="nav-item-icon">📞</span>
+                <span>Contact & Header</span>
+            </button>
+            <button class="nav-item" data-view="policies">
+                <span class="nav-item-icon">📜</span>
+                <span>Policy Management</span>
+            </button>
+            <button class="nav-item" data-view="app-downloads">
+                <span class="nav-item-icon">📲</span>
+                <span>App Downloads</span>
+            </button>
+
+            <div class="menu-category-title">Logistics & Payments</div>
+            <button class="nav-item" data-view="shipping">
+                <span class="nav-item-icon">🚚</span>
+                <span>State Shipping Rates</span>
+            </button>
+            <button class="nav-item" data-view="payments">
+                <span class="nav-item-icon">💳</span>
+                <span>Payment Gateways</span>
+            </button>
+            <button class="nav-item" data-view="upi">
+                <span class="nav-item-icon">📱</span>
+                <span>UPI QR Code & ID</span>
+            </button>
+            <button class="nav-item" data-view="razorpay">
+                <span class="nav-item-icon">⚡</span>
+                <span>Razorpay Gateway</span>
+            </button>
+
+            <div class="menu-category-title">Finance & Security</div>
+            <button class="nav-item" data-view="finance">
+                <span class="nav-item-icon">💰</span>
+                <span>P&L & Expenses</span>
+            </button>
+            <button class="nav-item" data-view="account">
+                <span class="nav-item-icon">🔒</span>
+                <span>Admin Security</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="admin-profile-pill">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <div id="sidebar-admin-user" style="font-size: 0.8125rem; font-weight: 700; color: #FFFFFF;">Admin</div>
+                    <span style="font-size: 0.6875rem; color: #94A3B8;">Master Administrator</span>
+                </div>
+            </div>
+            <button type="button" class="btn-adm btn-adm-sm btn-adm-danger" onclick="AdminApp.logout()" title="Secure Logout">Logout</button>
+        </div>
+    </aside>
+
+    <!-- ========================================================
+         MAIN CONTENT AREA
+         ======================================================== -->
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div class="topbar-left" style="display: flex; align-items: center; gap: 12px;">
+                <button type="button" id="admin-sidebar-toggle" class="admin-sidebar-toggle" onclick="AdminApp.toggleSidebar()" aria-label="Toggle Navigation Sidebar">☰</button>
+                <h1 class="topbar-title" id="topbar-page-title">Dashboard Overview</h1>
+            </div>
+            <div class="topbar-right">
+                <a href="/" target="_blank" class="view-store-btn">
+                    <span>↗</span> View Customer Store
+                </a>
+                <div style="font-size: 0.8125rem; font-weight: 600; color: var(--text-muted);">
+                    Logged in as: <strong id="topbar-admin-name" style="color: var(--text-main);">admin</strong>
+                </div>
+                <button type="button" class="btn-adm btn-adm-sm btn-adm-outline" onclick="AdminApp.logout()">Log Out</button>
+            </div>
+        </header>
+
+        <div class="admin-body">
+
+            <!-- ========================================================
+                 1. DASHBOARD OVERVIEW
+                 ======================================================== -->
+            <section id="view-overview" class="admin-view-panel" data-title="Dashboard Overview">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <div>
+                        <h2 style="font-size: 1.25rem; font-weight: 800;">Real-Time Business Intelligence</h2>
+                        <p style="font-size: 0.875rem; color: var(--text-muted);">Accurate live metrics directly from your relational SQLite database.</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 0.8125rem; font-weight: 700; color: var(--text-muted);">Filter Period:</span>
+                        <select id="dash-date-filter" class="adm-select" style="width: 170px;" onchange="AdminApp.loadDashboardOverview(this.value)">
+                            <option value="today">Today</option>
+                            <option value="last_7_days">Last 7 Days</option>
+                            <option value="this_month" selected>This Month</option>
+                            <option value="last_month">Last Month</option>
+                            <option value="all_time">All Time</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Financial KPI Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Total Sales Revenue</h4>
+                            <div class="metric-val" id="kpi-revenue">₹0</div>
+                            <span style="font-size: 0.75rem; color: #10B981; font-weight: 700;">Gross order collections</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">💰</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Gross Profit</h4>
+                            <div class="metric-val" id="kpi-gross-profit">₹0</div>
+                            <span style="font-size: 0.75rem; color: #10B981; font-weight: 700;">Revenue - COGS</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">📈</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Operating Expenses</h4>
+                            <div class="metric-val" id="kpi-expenses">₹0</div>
+                            <span style="font-size: 0.75rem; color: #EF4444; font-weight: 700;">Rent, logistics & ads</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">🧾</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Net Profit</h4>
+                            <div class="metric-val" id="kpi-net-profit">₹0</div>
+                            <span style="font-size: 0.75rem; color: var(--primary); font-weight: 800;">Bottom-line Earnings</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">🏆</div>
+                    </div>
+                </div>
+
+                <!-- Operational Metrics -->
+                <div class="metrics-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 28px;">
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Total Orders</h4>
+                            <div class="metric-val" id="kpi-orders-total">0</div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);"><span id="kpi-orders-pending">0</span> Pending / <span id="kpi-orders-processing">0</span> Processing</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">📦</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Completed Orders</h4>
+                            <div class="metric-val" id="kpi-orders-delivered">0</div>
+                            <span style="font-size: 0.75rem; color: #10B981; font-weight: 700;"><span id="kpi-orders-cancelled">0</span> Cancelled</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">✅</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Active Catalogue</h4>
+                            <div class="metric-val" id="kpi-total-products">0</div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">Products in Database</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">🛋️</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Low Stock Alert</h4>
+                            <div class="metric-val" id="kpi-low-stock-count" style="color: #EF4444;">0</div>
+                            <span style="font-size: 0.75rem; color: #EF4444; font-weight: 700;">Stock &le; 5 units remaining</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">⚠️</div>
+                    </div>
+                </div>
+
+                <!-- Two-Column Breakdown & Bestsellers -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px;">
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <h3 style="font-weight: 800; font-size: 1rem;">Payment Method Breakdown</h3>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">Revenue by Channel</span>
+                        </div>
+                        <div id="dash-payment-breakdown" style="padding-top: 8px;">
+                            <p style="color: var(--text-muted);">Loading payment distribution...</p>
+                        </div>
+                    </div>
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <h3 style="font-weight: 800; font-size: 1rem;">Top-Selling Furniture</h3>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">Ranked by Volume</span>
+                        </div>
+                        <div id="dash-bestsellers-list" style="padding-top: 8px;">
+                            <p style="color: var(--text-muted);">Loading bestsellers...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Table -->
+                <div class="content-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1rem;">Latest Customer Orders</h3>
+                            <p style="font-size: 0.75rem; color: var(--text-muted);">Real-time feed of purchases placed on the storefront</p>
+                        </div>
+                        <button type="button" class="btn-adm btn-adm-sm btn-adm-outline" onclick="AdminApp.switchView('orders')">View All Orders &rarr;</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Fulfillment</th>
+                                    <th>Payment</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dash-recent-orders-table">
+                                <tr><td colspan="7" style="text-align: center; padding: 24px;">Loading orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 2. PRODUCT MANAGEMENT
+                 ======================================================== -->
+            <section id="view-products" class="admin-view-panel" data-title="Product Catalogue" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Furniture Catalogue Management</h3>
+                            <span id="products-total-count" style="font-size: 0.8125rem; color: var(--text-muted);">Total: 0 products</span>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <input type="file" id="csv-file-input" accept=".csv" style="display: none;" onchange="AdminApp.handleBulkCSVUpload(this)">
+                            <button type="button" class="btn-adm btn-adm-outline" onclick="document.getElementById('csv-file-input').click()">📥 Import CSV</button>
+                            <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.exportProducts()">📤 Export CSV</button>
+                            <button type="button" class="btn-adm btn-adm-primary" onclick="AdminApp.openAddProductModal()">+ Add New Furniture</button>
+                        </div>
+                    </div>
+
+                    <!-- Search and Filters -->
+                    <div style="display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <input type="text" id="prod-search-input" class="adm-input" placeholder="Search by name, material, description..." style="flex: 2; min-width: 200px;" oninput="AdminApp.loadProducts(1)">
+                        <select id="prod-cat-filter" class="adm-select" style="flex: 1; min-width: 160px;" onchange="AdminApp.loadProducts(1)">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="prod-stock-filter" class="adm-select" style="flex: 1; min-width: 140px;" onchange="AdminApp.loadProducts(1)">
+                            <option value="">All Stock Levels</option>
+                            <option value="1">In Stock Only</option>
+                            <option value="0">Out of Stock Only</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product & Category</th>
+                                    <th>Selling Price</th>
+                                    <th>MRP</th>
+                                    <th>Cost Price</th>
+                                    <th>Stock</th>
+                                    <th>Badges</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <tr><td colspan="8" style="text-align: center; padding: 24px;">Loading products...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 3. CATEGORIES MANAGEMENT
+                 ======================================================== -->
+            <section id="view-categories" class="admin-view-panel" data-title="Categories Management" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Furniture Categories</h3>
+                            <p style="font-size: 0.8125rem; color: var(--text-muted);">Organize your catalogue into high-converting collections.</p>
+                        </div>
+                        <button type="button" class="btn-adm btn-adm-primary" onclick="AdminApp.openAddCategoryModal()">+ Add New Category</button>
+                    </div>
+
+                    <div id="categories-grid-admin" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 10px;">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 4. ORDER MANAGEMENT
+                 ======================================================== -->
+            <section id="view-orders" class="admin-view-panel" data-title="Order Management" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Order Lifecycle & Fulfillment</h3>
+                            <span id="orders-total-count" style="font-size: 0.8125rem; color: var(--text-muted);">Total: 0 orders</span>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <input type="text" id="order-search-input" class="adm-input" placeholder="Search order ID or customer..." style="width: 240px;" oninput="AdminApp.loadOrders(1)">
+                            <select id="order-status-filter" class="adm-select" style="width: 180px;" onchange="AdminApp.loadOrders(1)">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Processing">Processing</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Order #</th>
+                                    <th>Customer & Contact</th>
+                                    <th>Date</th>
+                                    <th>Fulfillment Status</th>
+                                    <th>Payment Status</th>
+                                    <th>Order Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <tr><td colspan="7" style="text-align: center; padding: 24px;">Loading orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 5. CUSTOMER MANAGEMENT
+                 ======================================================== -->
+            <section id="view-customers" class="admin-view-panel" data-title="Customer Management" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Customer Accounts & Lifetime Value</h3>
+                            <p style="font-size: 0.8125rem; color: var(--text-muted);">Verified buyers and registered users with purchase analytics.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer ID</th>
+                                    <th>Name & Email</th>
+                                    <th>Phone</th>
+                                    <th>Location</th>
+                                    <th>Total Orders</th>
+                                    <th>Lifetime Spend</th>
+                                    <th>Registered Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body">
+                                <tr><td colspan="7" style="text-align: center; padding: 24px;">Loading customers...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 6. WEBSITE IDENTITY & LOGO
+                 ======================================================== -->
+            <section id="view-settings" class="admin-view-panel" data-title="Website Identity & Branding" style="display: none;">
+                <div class="content-card" style="max-width: 800px;">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Brand Identity & Logo Configuration</h3>
+                            <p style="font-size: 0.8125rem; color: var(--text-muted);">Controls your store name, brand tagline and header logo across all pages.</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="AdminApp.saveWebsiteIdentity(event)">
+                        <div class="adm-form-group">
+                            <label class="adm-label">Store Brand Name *</label>
+                            <input type="text" id="identity-name" class="adm-input" required oninput="AdminApp.updateLogoPreview()">
+                        </div>
+
+                        <div class="adm-form-group">
+                            <label class="adm-label">Store Tagline</label>
+                            <input type="text" id="identity-tagline" class="adm-input" placeholder="e.g. Handcrafted Elegance for Modern Living">
+                        </div>
+
+                        <div class="adm-form-group">
+                            <label class="adm-label">Header Logo Image URL</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="identity-logo-url" class="adm-input" placeholder="/assets/images/logo.png" oninput="AdminApp.updateLogoPreview()">
+                                <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerUpload('branding', 'identity-logo-url', () => AdminApp.updateLogoPreview())">📁 Upload Logo</button>
+                            </div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">Leave empty to use the dynamic typography badge.</span>
+                        </div>
+
+                        <div class="adm-form-group">
+                            <label class="adm-label">Logo Display Height (px)</label>
+                            <input type="number" id="identity-logo-size" class="adm-input" value="38" min="20" max="100" oninput="AdminApp.updateLogoPreview()">
+                        </div>
+
+                        <!-- Live Preview Box -->
+                        <div style="margin: 20px 0; padding: 18px; border: 1px dashed var(--border); border-radius: var(--radius-sm); background: #FAF9F6;">
+                            <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 10px;">Live Header Logo Preview</span>
+                            <div id="identity-logo-preview" style="display: flex; align-items: center; gap: 12px;"></div>
+                        </div>
+
+                        <button type="submit" class="btn-adm btn-adm-primary">Save Brand Identity</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 7. HERO BANNER MANAGEMENT (IMAGE & MP4 VIDEO)
+                 ======================================================== -->
+            <section id="view-hero" class="admin-view-panel" data-title="Hero Banner Management" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <div>
+                                <h3 style="font-weight: 800; font-size: 1.125rem;">Homepage Hero Media Settings</h3>
+                                <p style="font-size: 0.8125rem; color: var(--text-muted);">Switch between high-resolution photography and cinema MP4 video.</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="AdminApp.saveHeroBanner(event)">
+                            <!-- Media Type Selector -->
+                            <div class="adm-form-group">
+                                <label class="adm-label">Banner Media Type *</label>
+                                <div class="media-type-pills">
+                                    <button type="button" class="media-type-btn active" id="hero-type-image-btn" onclick="AdminApp.switchHeroMediaType('image')">🖼️ Image Banner</button>
+                                    <button type="button" class="media-type-btn" id="hero-type-video-btn" onclick="AdminApp.switchHeroMediaType('video')">🎬 Video Banner (MP4)</button>
+                                </div>
+                                <input type="hidden" id="hero-media-type" value="image">
+                            </div>
+
+                            <!-- Image Banner Fields -->
+                            <div id="hero-image-fields">
+                                <div class="adm-form-group">
+                                    <label class="adm-label">Banner Image URL *</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <input type="text" id="hero-img-url" class="adm-input" placeholder="https://..." oninput="AdminApp.updateHeroPreview()">
+                                        <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerUpload('banners', 'hero-img-url', () => AdminApp.updateHeroPreview())">📁 Upload Image</button>
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Supported: PNG, JPG, JPEG, WEBP (Max 5MB).</span>
+                                </div>
+                            </div>
+
+                            <!-- Video Banner Fields -->
+                            <div id="hero-video-fields" style="display: none; background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 16px;">
+                                <div class="adm-form-group">
+                                    <label class="adm-label">MP4 Video URL *</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <input type="text" id="hero-video-url" class="adm-input" placeholder="/assets/videos/hero.mp4" oninput="AdminApp.updateHeroPreview()">
+                                        <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerVideoUpload('hero-video-url', () => AdminApp.updateHeroPreview())">📁 Upload MP4 Video</button>
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Supported: MP4 format (Max 50MB). Stored in persistent production storage.</span>
+                                </div>
+
+                                <div class="adm-form-group" style="margin-bottom: 0;">
+                                    <label class="adm-label">Video Poster / Fallback Image URL</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <input type="text" id="hero-poster-url" class="adm-input" placeholder="Poster image displayed while video loads or fallback..." oninput="AdminApp.updateHeroPreview()">
+                                        <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerUpload('banners', 'hero-poster-url', () => AdminApp.updateHeroPreview())">📁 Upload Poster</button>
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Displayed before video plays and on reduced-motion accessibility devices.</span>
+                                </div>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Hero Main Headline</label>
+                                <input type="text" id="hero-heading" class="adm-input" oninput="AdminApp.updateHeroPreview()" required>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Subheading / Description</label>
+                                <textarea id="hero-subheading" class="adm-textarea" rows="3" oninput="AdminApp.updateHeroPreview()"></textarea>
+                            </div>
+
+                            <div class="adm-form-grid">
+                                <div class="adm-form-group">
+                                    <label class="adm-label">CTA Button Label</label>
+                                    <input type="text" id="hero-btn-text" class="adm-input" oninput="AdminApp.updateHeroPreview()">
+                                </div>
+                                <div class="adm-form-group">
+                                    <label class="adm-label">CTA Button Link</label>
+                                    <input type="text" id="hero-btn-link" class="adm-input">
+                                </div>
+                            </div>
+
+                            <div class="adm-form-group" style="flex-direction: row; align-items: center; gap: 10px; margin-top: 10px;">
+                                <input type="checkbox" id="hero-enabled-toggle" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                <label for="hero-enabled-toggle" class="adm-label" style="cursor: pointer;">Display Hero Banner on Storefront</label>
+                            </div>
+
+                            <div style="margin-top: 20px;">
+                                <button type="submit" class="btn-adm btn-adm-primary">Save Hero Banner</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Live Banner Preview -->
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <h4 style="font-weight: 800; font-size: 0.9375rem;">Storefront Hero Live Preview</h4>
+                            <span id="hero-preview-badge" class="badge-status status-confirmed">Image Mode</span>
+                        </div>
+                        <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: #FFF9E8; margin-top: 12px;">
+                            <div style="height: 240px; overflow: hidden; background: #000; position: relative;">
+                                <!-- Image Preview Container -->
+                                <img id="hero-prev-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" style="width: 100%; height: 100%; object-fit: cover;">
+                                
+                                <!-- Video Preview Container -->
+                                <video id="hero-prev-video" controls autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+                            </div>
+                            <div style="padding: 24px;">
+                                <h3 id="hero-prev-title" style="font-size: 1.25rem; font-weight: 800; color: #262626; margin-bottom: 8px;">Make Your Space Feel Like Home</h3>
+                                <p id="hero-prev-sub" style="font-size: 0.875rem; color: #777777; margin-bottom: 16px;">Discover beautifully designed furniture that brings comfort, elegance and functionality.</p>
+                                <button type="button" id="hero-prev-btn" class="btn-adm btn-adm-primary" style="pointer-events: none;">Shop Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 8. GLOBAL THEME & COLORS CUSTOMIZER
+                 ======================================================== -->
+            <section id="view-theme" class="admin-view-panel" data-title="Theme & Colors Customizer" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <div>
+                                <h3 style="font-weight: 800; font-size: 1.125rem;">Live Theme Colors</h3>
+                                <p style="font-size: 0.8125rem; color: var(--text-muted);">Changes instantly apply across customer storefront CSS variables.</p>
+                            </div>
+                            <button type="button" class="btn-adm btn-adm-sm btn-adm-outline" onclick="AdminApp.resetThemeToDefault()">↺ Reset Defaults</button>
+                        </div>
+
+                        <form onsubmit="AdminApp.saveThemeSettings(event)">
+                            <div class="adm-form-group">
+                                <label class="adm-label">Primary Accent Yellow Color</label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="color" id="theme-primary-yellow" style="width: 44px; height: 42px; padding: 2px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer;" oninput="AdminApp.updateThemeLivePreview()">
+                                    <span style="font-size: 0.8125rem; color: var(--text-muted);">Used for buttons, cart badges, active states</span>
+                                </div>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Accent Yellow Hover Color</label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="color" id="theme-yellow-hover" style="width: 44px; height: 42px; padding: 2px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer;" oninput="AdminApp.updateThemeLivePreview()">
+                                    <span style="font-size: 0.8125rem; color: var(--text-muted);">Hover state for buttons</span>
+                                </div>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Primary Background (Default White)</label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="color" id="theme-bg-primary" style="width: 44px; height: 42px; padding: 2px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer;" oninput="AdminApp.updateThemeLivePreview()">
+                                    <span style="font-size: 0.8125rem; color: var(--text-muted);">Main page background</span>
+                                </div>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Secondary Background (Light Cream/Grey)</label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="color" id="theme-bg-secondary" style="width: 44px; height: 42px; padding: 2px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer;" oninput="AdminApp.updateThemeLivePreview()">
+                                    <span style="font-size: 0.8125rem; color: var(--text-muted);">Card sections and footers</span>
+                                </div>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Primary Typography Text Color</label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="color" id="theme-text-primary" style="width: 44px; height: 42px; padding: 2px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer;" oninput="AdminApp.updateThemeLivePreview()">
+                                    <span style="font-size: 0.8125rem; color: var(--text-muted);">Headings and primary text</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 20px;">
+                                <button type="submit" class="btn-adm btn-adm-primary">Save & Apply Palette Globally</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Theme Live Preview -->
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <h4 style="font-weight: 800; font-size: 0.9375rem; margin-bottom: 14px;">Storefront Element Simulator</h4>
+                        <div id="theme-preview-card" style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 28px; background: #FFFFFF; color: #262626;">
+                            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 8px;">Nordic Velvet Armchair</h3>
+                            <p style="font-size: 0.875rem; margin-bottom: 20px;">Experience supreme ergonomics crafted with kiln-dried teakwood and plush fabric.</p>
+                            
+                            <div class="sample-sec-box" style="padding: 16px; border-radius: 6px; background: #F7F7F5; margin-bottom: 20px;">
+                                <span style="font-weight: 700; font-size: 0.875rem;">Special Collection Offer</span>
+                                <p style="font-size: 0.8125rem; margin-top: 4px;">Free Pan-India delivery on orders above ₹15,000.</p>
+                            </div>
+
+                            <button type="button" class="sample-btn btn-adm" style="background: #F4C542; color: #111; font-weight: 700; border: none; padding: 10px 20px; border-radius: 6px;">Add to Cart - ₹18,999</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 9. ABOUT US PAGE EDITOR
+                 ======================================================== -->
+            <section id="view-about" class="admin-view-panel" data-title="About Us Page Editor" style="display: none;">
+                <div class="content-card" style="max-width: 860px;">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">About Us Content & Story</h3>
+                            <p style="font-size: 0.8125rem; color: var(--text-muted);">Manage brand narrative, craftsmanship philosophy, mission and imagery.</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="AdminApp.saveAboutUsSettings(event)">
+                        <div class="adm-form-grid">
+                            <div class="adm-form-group">
+                                <label class="adm-label">Page Headline *</label>
+                                <input type="text" id="about-heading" class="adm-input" required>
+                            </div>
+                            <div class="adm-form-group">
+                                <label class="adm-label">Brand Tagline</label>
+                                <input type="text" id="about-tagline" class="adm-input">
+                            </div>
+                        </div>
+
+                        <div class="adm-form-group">
+                            <label class="adm-label">Introduction Narrative</label>
+                            <textarea id="about-intro" class="adm-textarea" rows="3"></textarea>
+                        </div>
+
+                        <div class="adm-form-group">
+                            <label class="adm-label">The FurniCraft Story</label>
+                            <textarea id="about-story" class="adm-textarea" rows="4"></textarea>
+                        </div>
+
+                        <div class="adm-form-grid">
+                            <div class="adm-form-group">
+                                <label class="adm-label">Our Mission</label>
+                                <textarea id="about-mission" class="adm-textarea" rows="3"></textarea>
+                            </div>
+                            <div class="adm-form-group">
+                                <label class="adm-label">Our Vision</label>
+                                <textarea id="about-vision" class="adm-textarea" rows="3"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="adm-form-group">
+                            <label class="adm-label">Story Image URL</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="about-img-url" class="adm-input">
+                                <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerUpload('about', 'about-img-url')">📁 Upload Image</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-adm btn-adm-primary">Save About Us Page</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 CONTACT, ADDRESS & ANNOUNCEMENT BAR
+                 ======================================================== -->
+            <section id="view-contact" class="admin-view-panel" data-title="Contact, Address & Announcement Bar" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px;">
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <div>
+                                <h3 style="font-weight: 800; font-size: 1.125rem;">Contact Details & Header Announcement</h3>
+                                <p style="font-size: 0.8125rem; color: var(--text-muted);">Manage top announcement bar, showroom address, support phone, email, and social handles.</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="AdminApp.saveContactSettings(event)">
+                            <!-- Group 1: Topmost Announcement Bar -->
+                            <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; margin-bottom: 20px;">
+                                <h4 style="font-size: 0.875rem; font-weight: 800; color: #1E293B; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                    <span>📢</span> Top Announcement Bar
+                                </h4>
+
+                                <div class="adm-form-group">
+                                    <label class="adm-label">Announcement Banner Text</label>
+                                    <input type="text" id="contact-announcement-text" class="adm-input" placeholder="e.g. ✨ Enjoy Free Delivery across India on all orders above ₹15,000!" oninput="AdminApp.updateContactPreview()">
+                                </div>
+
+                                <div class="adm-form-grid">
+                                    <div class="adm-form-group">
+                                        <label class="adm-label">Customer Care Phone / Label</label>
+                                        <input type="text" id="contact-care-phone" class="adm-input" placeholder="e.g. 1800-200-FURNI" oninput="AdminApp.updateContactPreview()">
+                                    </div>
+                                    <div class="adm-form-group">
+                                        <label class="adm-label">Header Link Text</label>
+                                        <input type="text" id="contact-top-link-text" class="adm-input" placeholder="e.g. Showrooms" oninput="AdminApp.updateContactPreview()">
+                                    </div>
+                                </div>
+
+                                <div class="adm-form-group">
+                                    <label class="adm-label">Header Link URL</label>
+                                    <input type="text" id="contact-top-link-url" class="adm-input" placeholder="/pages/about.html">
+                                </div>
+
+                                <div class="adm-form-group" style="flex-direction: row; align-items: center; gap: 8px; margin-top: 6px;">
+                                    <input type="checkbox" id="contact-announcement-toggle" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                    <label for="contact-announcement-toggle" class="adm-label" style="cursor: pointer;">Display Announcement Bar on Storefront</label>
+                                </div>
+                            </div>
+
+                            <!-- Group 2: Footer & Store Address -->
+                            <div style="background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; margin-bottom: 20px;">
+                                <h4 style="font-size: 0.875rem; font-weight: 800; color: #1E293B; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                    <span>📍</span> Store Address & Footer Information
+                                </h4>
+
+                                <div class="adm-form-group">
+                                    <label class="adm-label">Footer Brand Bio / Description</label>
+                                    <textarea id="contact-footer-desc" class="adm-textarea" rows="2" placeholder="Brief introduction text appearing below the logo in the footer..." oninput="AdminApp.updateContactPreview()"></textarea>
+                                </div>
+
+                                <div class="adm-form-group">
+                                    <label class="adm-label">Showroom / Warehouse Address</label>
+                                    <textarea id="contact-address" class="adm-textarea" rows="2" placeholder="e.g. Ground Floor Showroom & Warehouse Yard, Baner Road, Pune, Maharashtra 411045" oninput="AdminApp.updateContactPreview()" required></textarea>
+                                </div>
+
+                                <div class="adm-form-grid">
+                                    <div class="adm-form-group">
+                                        <label class="adm-label">Customer Support Phone *</label>
+                                        <input type="text" id="contact-support-phone" class="adm-input" placeholder="+91 98765 43210" oninput="AdminApp.updateContactPreview()" required>
+                                    </div>
+                                    <div class="adm-form-group">
+                                        <label class="adm-label">Support Email Address *</label>
+                                        <input type="email" id="contact-support-email" class="adm-input" placeholder="support@furnicraft.in" oninput="AdminApp.updateContactPreview()" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Group 3: Social Media Links -->
+                            <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; margin-bottom: 20px;">
+                                <h4 style="font-size: 0.875rem; font-weight: 800; color: #1E293B; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                    <span>🌐</span> Social Media Channels
+                                </h4>
+
+                                <div class="adm-form-grid">
+                                    <div class="adm-form-group">
+                                        <label class="adm-label">Instagram Profile URL</label>
+                                        <input type="text" id="contact-instagram" class="adm-input" placeholder="https://instagram.com/furnicraft">
+                                    </div>
+                                    <div class="adm-form-group">
+                                        <label class="adm-label">Facebook Page URL</label>
+                                        <input type="text" id="contact-facebook" class="adm-input" placeholder="https://facebook.com/furnicraft">
+                                    </div>
+                                </div>
+
+                                <div class="adm-form-group">
+                                    <label class="adm-label">WhatsApp Contact Number / Link</label>
+                                    <input type="text" id="contact-whatsapp" class="adm-input" placeholder="+91 98765 43210">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-adm btn-adm-primary">Save Contact & Header Settings</button>
+                        </form>
+                    </div>
+
+                    <!-- Live Preview Pane -->
+                    <div>
+                        <div class="content-card" style="margin-bottom: 24px;">
+                            <h4 style="font-weight: 800; font-size: 0.9375rem; margin-bottom: 14px;">Storefront Announcement Bar Preview</h4>
+                            <div id="prev-top-bar" style="background: #1A1D21; color: #FFFFFF; font-size: 0.8125rem; padding: 12px 16px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                                <span id="prev-announcement-text" style="font-size: 0.75rem;">✨ Enjoy Free Delivery across India on all orders above ₹15,000!</span>
+                                <div style="display: flex; gap: 14px; font-size: 0.75rem;">
+                                    <span id="prev-care-phone" style="color: #F4C542; font-weight: 700;">📞 1800-200-FURNI</span>
+                                    <span id="prev-top-link" style="color: #94A3B8;">Showrooms</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-card" style="margin-bottom: 0;">
+                            <h4 style="font-weight: 800; font-size: 0.9375rem; margin-bottom: 14px;">Storefront Footer Contact Card Preview</h4>
+                            <div style="background: #1A1D21; color: #FFFFFF; padding: 22px; border-radius: 6px;">
+                                <h3 style="font-size: 1.125rem; font-weight: 800; margin-bottom: 8px;">Furni<span style="color: #F4C542;">Craft</span></h3>
+                                <p id="prev-footer-desc" style="font-size: 0.8125rem; color: #94A3B8; margin-bottom: 16px; line-height: 1.6;">
+                                    Elevating Indian living spaces through timeless furniture craftsmanship, solid hardwoods, and functional minimalist aesthetics.
+                                </p>
+                                <div style="font-size: 0.8125rem; color: #CBD5E1; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #334155; padding-top: 14px;">
+                                    <div>📍 <span id="prev-address">Ground Floor Showroom & Warehouse Yard, Baner Road, Pune, Maharashtra 411045</span></div>
+                                    <div>📞 Support: <span id="prev-support-phone" style="color: #F4C542; font-weight: 600;">+91 98765 43210</span></div>
+                                    <div>✉️ <span id="prev-support-email">support@furnicraft.in</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 POLICY MANAGEMENT SYSTEM (5 POLICIES)
+                 ======================================================== -->
+            <section id="view-policies" class="admin-view-panel" data-title="Website Policy Management" style="display: none;">
+                <div style="display: grid; grid-template-columns: 340px 1fr; gap: 24px;">
+                    <!-- Left: Policy Selector List -->
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <div>
+                                <h3 style="font-weight: 800; font-size: 1.05rem;">Website Policies</h3>
+                                <p style="font-size: 0.75rem; color: var(--text-muted);">Select a policy to edit and publish.</p>
+                            </div>
+                        </div>
+
+                        <div id="policies-selector-list" style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px;">
+                            <!-- Populated dynamically by admin.js -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Policy Content Editor -->
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex" style="align-items: flex-start; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
+                            <div>
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                                    <span id="policy-editor-key-badge" class="badge-status status-confirmed">store-policy</span>
+                                    <span id="policy-editor-updated-text" style="font-size: 0.75rem; color: var(--text-muted);">Last Updated: Recently</span>
+                                </div>
+                                <h3 id="policy-editor-heading-display" style="font-weight: 800; font-size: 1.25rem;">Store Policy Editor</h3>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <a id="policy-live-link-btn" href="/store-policy" target="_blank" class="btn-adm btn-adm-sm btn-adm-outline">↗ View Live Page</a>
+                                <button type="button" class="btn-adm btn-adm-sm btn-adm-outline" onclick="AdminApp.previewPolicyModal()">👁️ Preview</button>
+                                <button type="button" class="btn-adm btn-adm-sm btn-adm-primary" onclick="AdminApp.saveCurrentPolicy()">💾 Save & Publish</button>
+                            </div>
+                        </div>
+
+                        <form id="policy-edit-form" onsubmit="event.preventDefault(); AdminApp.saveCurrentPolicy();" style="margin-top: 18px;">
+                            <input type="hidden" id="policy-form-key" value="store-policy">
+
+                            <div class="adm-form-grid" style="grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                <div class="adm-form-group">
+                                    <label class="adm-label">Policy Title *</label>
+                                    <input type="text" id="policy-form-title" class="adm-input" placeholder="e.g. Refund & Cancellation Policy" required>
+                                </div>
+                                <div class="adm-form-group" style="justify-content: flex-end;">
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; height: 42px;">
+                                        <input type="checkbox" id="policy-form-published" style="width: 18px; height: 18px; accent-color: var(--primary);" checked>
+                                        <span class="adm-label">Published on Storefront</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Rich Text Formatting Toolbar -->
+                            <div class="adm-form-group">
+                                <label class="adm-label">Policy Content & Clauses *</label>
+                                
+                                <div class="editor-toolbar">
+                                    <button type="button" class="toolbar-btn" onclick="AdminApp.formatDoc('formatBlock', '<h2>')">H2 Heading</button>
+                                    <button type="button" class="toolbar-btn" onclick="AdminApp.formatDoc('formatBlock', '<h3>')">H3 Subheading</button>
+                                    <button type="button" class="toolbar-btn" onclick="AdminApp.formatDoc('formatBlock', '<p>')">Paragraph</button>
+                                    <button type="button" class="toolbar-btn" style="font-weight: 900;" onclick="AdminApp.formatDoc('bold')">B (Bold)</button>
+                                    <button type="button" class="toolbar-btn" onclick="AdminApp.formatDoc('insertUnorderedList')">• Bullet List</button>
+                                    <button type="button" class="toolbar-btn" onclick="AdminApp.formatDoc('insertOrderedList')">1. Numbered List</button>
+                                    <button type="button" class="toolbar-btn" onclick="AdminApp.insertPolicyNotice()">ℹ️ Notice Callout</button>
+                                    <button type="button" class="toolbar-btn" onclick="AdminApp.formatDoc('removeFormat')" style="color: var(--text-muted);">↺ Clear Format</button>
+                                </div>
+
+                                <div id="policy-editor-content" class="editor-content-box" contenteditable="true">
+                                    <!-- Populated dynamically -->
+                                </div>
+                                <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">Use the toolbar above to structure legal paragraphs, subsections, bullets, and numbered points.</span>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+                                <span style="font-size: 0.8125rem; color: var(--text-muted);">All edits are saved persistently into your database and reflect instantly on customer policy pages.</span>
+                                <div style="display: flex; gap: 10px;">
+                                    <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.previewPolicyModal()">👁️ Live Preview</button>
+                                    <button type="submit" class="btn-adm btn-adm-primary">💾 Save & Publish Policy</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 MOBILE APP DOWNLOAD SETTINGS
+                 ======================================================== -->
+            <section id="view-app-downloads" class="admin-view-panel" data-title="Mobile App Download Settings" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px;">
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <div>
+                                <h3 style="font-weight: 800; font-size: 1.125rem;">Mobile App Download Links</h3>
+                                <p style="font-size: 0.8125rem; color: var(--text-muted);">Manage official Google Play Store and Apple App Store links in your website footer.</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="AdminApp.saveAppDownloadSettings(event)">
+                            <div class="adm-form-group">
+                                <label class="adm-label">Section Title</label>
+                                <input type="text" id="app-section-title" class="adm-input" placeholder="e.g. Experience FurniCraft On Mobile" oninput="AdminApp.updateAppDownloadPreview()" required>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Section Subtitle / Description</label>
+                                <input type="text" id="app-section-desc" class="adm-input" placeholder="e.g. Shop curated collections and track live deliveries on iOS and Android." oninput="AdminApp.updateAppDownloadPreview()">
+                            </div>
+
+                            <!-- Google Play Card -->
+                            <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; margin-bottom: 18px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                    <div style="font-weight: 800; font-size: 0.9375rem; display: flex; align-items: center; gap: 8px;">
+                                        <span>▶️</span> Google Play Store (Android)
+                                    </div>
+                                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                        <input type="checkbox" id="app-google-play-enabled" style="width: 18px; height: 18px; accent-color: var(--primary);" onchange="AdminApp.updateAppDownloadPreview()">
+                                        <span class="adm-label" style="font-size: 0.8125rem;">Enable Button</span>
+                                    </label>
+                                </div>
+                                <div class="adm-form-group" style="margin-bottom: 0;">
+                                    <label class="adm-label">Google Play Store URL</label>
+                                    <input type="url" id="app-google-play-url" class="adm-input" placeholder="https://play.google.com/store/apps/details?id=com.furnicraft.app" oninput="AdminApp.updateAppDownloadPreview()">
+                                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Link opens in a new tab on customer click.</span>
+                                </div>
+                            </div>
+
+                            <!-- Apple App Store Card -->
+                            <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; margin-bottom: 24px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                    <div style="font-weight: 800; font-size: 0.9375rem; display: flex; align-items: center; gap: 8px;">
+                                        <span>🍏</span> Apple App Store (iOS)
+                                    </div>
+                                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                        <input type="checkbox" id="app-apple-store-enabled" style="width: 18px; height: 18px; accent-color: var(--primary);" onchange="AdminApp.updateAppDownloadPreview()">
+                                        <span class="adm-label" style="font-size: 0.8125rem;">Enable Button</span>
+                                    </label>
+                                </div>
+                                <div class="adm-form-group" style="margin-bottom: 0;">
+                                    <label class="adm-label">Apple App Store URL</label>
+                                    <input type="url" id="app-apple-store-url" class="adm-input" placeholder="https://apps.apple.com/app/furnicraft-furniture/id123456789" oninput="AdminApp.updateAppDownloadPreview()">
+                                    <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Link opens in a new tab on customer click.</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-adm btn-adm-primary">Save Mobile App Settings</button>
+                        </form>
+                    </div>
+
+                    <!-- Live Badges Preview -->
+                    <div>
+                        <div class="content-card" style="margin-bottom: 0;">
+                            <h4 style="font-weight: 800; font-size: 0.9375rem; margin-bottom: 14px;">Storefront Footer Preview</h4>
+                            <div style="background: #1A1D21; color: #FFFFFF; padding: 24px; border-radius: 8px;">
+                                <h4 id="prev-app-title" style="font-size: 1rem; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">Experience FurniCraft On Mobile</h4>
+                                <p id="prev-app-desc" style="font-size: 0.8125rem; color: #94A3B8; margin-bottom: 18px; line-height: 1.5;">Shop curated collections and track live deliveries on iOS and Android.</p>
+                                
+                                <div id="prev-app-badges-wrap" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                                    <!-- Populated dynamically -->
+                                </div>
+
+                                <div id="prev-app-warning" style="display: none; margin-top: 14px; padding: 10px 14px; background: rgba(239, 68, 68, 0.15); border: 1px solid #EF4444; border-radius: 6px; color: #FCA5A5; font-size: 0.75rem;">
+                                    ⚠️ No store buttons are currently enabled. When disabled, this section is cleanly omitted from the website footer to avoid broken customer links.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 10. STATE-WISE SHIPPING RATES (36 States & UTs)
+                 ======================================================== -->
+            <section id="view-shipping" class="admin-view-panel" data-title="State-wise Shipping Rates" style="display: none;">
+                <div class="content-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Pan-India Delivery & Shipping Zones (36 States & UTs)</h3>
+                            <p style="font-size: 0.8125rem; color: var(--text-muted);">Set state-specific shipping charges, COD fees and free shipping thresholds.</p>
+                        </div>
+                        <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.bulkUpdateShippingRules()">⚡ Bulk Set Universal Rates</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>State / Union Territory</th>
+                                    <th>Standard Shipping Charge</th>
+                                    <th>COD Additional Fee</th>
+                                    <th>Free Shipping Threshold</th>
+                                    <th>Delivery Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shipping-table-body">
+                                <tr><td colspan="6" style="text-align: center; padding: 24px;">Loading states...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 11. PAYMENT SETTINGS & GATEWAYS
+                 ======================================================== -->
+            <section id="view-payments" class="admin-view-panel" data-title="Payment Gateways" style="display: none;">
+                <div class="content-card" style="max-width: 800px;">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Store Payment Methods</h3>
+                            <p style="font-size: 0.8125rem; color: var(--text-muted);">Enable or disable payment options rendered at customer checkout.</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="AdminApp.savePaymentSettings(event)">
+                        <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+                            <label style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span style="font-size: 1.25rem;">📱</span>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 0.875rem;">Direct UPI Payment (Instant QR & UPI ID)</div>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">Zero processing fee; displays your store QR and VPA</span>
+                                    </div>
+                                </div>
+                                <input type="checkbox" id="pay-upi-enabled" style="width: 20px; height: 20px; accent-color: var(--primary);">
+                            </label>
+
+                            <label style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span style="font-size: 1.25rem;">⚡</span>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 0.875rem;">Razorpay Gateway (Cards, NetBanking, Wallets)</div>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">Automated payment collection via Razorpay Checkout</span>
+                                    </div>
+                                </div>
+                                <input type="checkbox" id="pay-razorpay-enabled" style="width: 20px; height: 20px; accent-color: var(--primary);">
+                            </label>
+
+                            <label style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span style="font-size: 1.25rem;">💳</span>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 0.875rem;">Credit & Debit Cards</div>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">Visa, MasterCard, RuPay, Amex</span>
+                                    </div>
+                                </div>
+                                <input type="checkbox" id="pay-cards-enabled" style="width: 20px; height: 20px; accent-color: var(--primary);">
+                            </label>
+
+                            <label style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span style="font-size: 1.25rem;">🏦</span>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 0.875rem;">Net Banking</div>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">All major Indian banks supported</span>
+                                    </div>
+                                </div>
+                                <input type="checkbox" id="pay-netbanking-enabled" style="width: 20px; height: 20px; accent-color: var(--primary);">
+                            </label>
+
+                            <label style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span style="font-size: 1.25rem;">💵</span>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 0.875rem;">Cash on Delivery (COD)</div>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">Pay upon doorstep delivery</span>
+                                    </div>
+                                </div>
+                                <input type="checkbox" id="pay-cod-enabled" style="width: 20px; height: 20px; accent-color: var(--primary);">
+                            </label>
+                        </div>
+
+                        <div class="adm-form-group">
+                            <label class="adm-label">COD Confirmation Advance (%)</label>
+                            <input type="number" id="pay-cod-advance" class="adm-input" min="0" max="100" step="0.5" value="10">
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">
+                                Customer must pay this percentage now to confirm a Cash on Delivery order. Remaining amount is collected at delivery. Example: 10% of ₹20,000 = ₹2,000 now.
+                            </p>
+                        </div>
+
+                        <div class="adm-form-group">
+                            <label class="adm-label">Default Checkout Payment Method</label>
+                            <select id="pay-default-method" class="adm-select">
+                                <option value="UPI">Direct UPI (Recommended)</option>
+                                <option value="Razorpay">Razorpay Gateway</option>
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Cash">Cash on Delivery</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-adm btn-adm-primary">Save Payment Options</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 12. UPI QR CODE & ID MANAGEMENT
+                 ======================================================== -->
+            <section id="view-upi" class="admin-view-panel" data-title="UPI QR Code & ID" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Storefront UPI Settings</h3>
+                        </div>
+
+                        <form onsubmit="AdminApp.saveUPISettings(event)">
+                            <div class="adm-form-group">
+                                <label class="adm-label">UPI ID / VPA *</label>
+                                <input type="text" id="upi-vpa" class="adm-input" placeholder="e.g. yourstore@icici" required oninput="AdminApp.updateUPIPreview()">
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Business Display Name</label>
+                                <input type="text" id="upi-name" class="adm-input" placeholder="FurniCraft Furnishings Pvt Ltd">
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Payment Instructions</label>
+                                <textarea id="upi-instructions" class="adm-textarea" rows="3" placeholder="Scan QR code using GPay, PhonePe or Paytm to complete payment."></textarea>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">UPI QR Code Image</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <input type="text" id="upi-qr-url" class="adm-input" oninput="AdminApp.updateUPIPreview()">
+                                    <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerUpload('upi', 'upi-qr-url', () => AdminApp.updateUPIPreview())">📁 Upload QR</button>
+                                </div>
+                            </div>
+
+                            <div class="adm-form-group" style="flex-direction: row; align-items: center; gap: 10px; margin-top: 10px;">
+                                <input type="checkbox" id="upi-enabled-toggle" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                <label for="upi-enabled-toggle" class="adm-label" style="cursor: pointer;">Enable UPI on Customer Checkout</label>
+                            </div>
+
+                            <div style="margin-top: 20px;">
+                                <button type="submit" class="btn-adm btn-adm-primary">Save UPI Details</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- UPI Preview -->
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <h4 style="font-weight: 800; font-size: 0.9375rem; margin-bottom: 14px;">Customer Checkout Preview</h4>
+                        <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 24px; text-align: center; background: #FFFFFF;">
+                            <div style="width: 180px; height: 180px; margin: 0 auto 16px; border: 2px dashed var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #F8FAFC;">
+                                <img id="upi-qr-preview-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=furnicraft@icici" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 4px;">UPI VPA Address:</div>
+                            <div id="upi-vpa-preview" style="font-weight: 800; font-size: 1.125rem; color: #1E293B; letter-spacing: 0.02em;">furnicraft@icici</div>
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 12px;">Instant zero-fee payment confirmation via PhonePe, GPay, Paytm and BHIM.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 13. RAZORPAY INTEGRATION
+                 ======================================================== -->
+            <section id="view-razorpay" class="admin-view-panel" data-title="Razorpay Gateway" style="display: none;">
+                <div class="content-card" style="max-width: 800px;">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Razorpay Payment Gateway Setup</h3>
+                            <p style="font-size: 0.8125rem; color: var(--text-muted);">Secure server-side API integration. Secrets are securely stored in database settings.</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="AdminApp.saveRazorpaySettings(event)">
+                        <div class="adm-form-group">
+                            <label class="adm-label">Razorpay Key ID *</label>
+                            <input type="text" id="rzp-key-id" class="adm-input" placeholder="rzp_test_..." required>
+                        </div>
+
+                        <div class="adm-form-grid">
+                            <div class="adm-form-group">
+                                <label class="adm-label">Environment Mode</label>
+                                <select id="rzp-mode-toggle" class="adm-select">
+                                    <option value="test">Test Mode (Sandbox)</option>
+                                    <option value="live">Live Mode (Production)</option>
+                                </select>
+                            </div>
+                            <div class="adm-form-group" style="justify-content: flex-end;">
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; height: 42px;">
+                                    <input type="checkbox" id="rzp-enabled-toggle" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                                    <span class="adm-label">Enable Razorpay at Checkout</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="rzp-test-result" style="display: none; padding: 12px 16px; border-radius: 6px; font-size: 0.875rem; margin-bottom: 18px;"></div>
+
+                        <div style="display: flex; gap: 12px; margin-top: 20px;">
+                            <button type="submit" class="btn-adm btn-adm-primary">Save Razorpay Configuration</button>
+                            <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.testRazorpayConnection()">⚡ Test Connection</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 14. FINANCIAL REPORTS & EXPENSES
+                 ======================================================== -->
+            <section id="view-finance" class="admin-view-panel" data-title="Financial Reports & P&L" style="display: none;">
+                <!-- P&L Summary Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Total Sales</h4>
+                            <div class="metric-val" id="fin-sales">₹0</div>
+                            <span style="font-size: 0.75rem; color: #10B981;">Order Collections</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">🧾</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>COGS (Cost of Goods)</h4>
+                            <div class="metric-val" id="fin-cogs">₹0</div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">Direct Furniture Cost</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">📦</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Gross Profit</h4>
+                            <div class="metric-val" id="fin-gross">₹0</div>
+                            <span style="font-size: 0.75rem; color: #10B981;">Sales - COGS</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">📊</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h4>Net Profit (Margin)</h4>
+                            <div class="metric-val" id="fin-net">₹0</div>
+                            <span style="font-size: 0.75rem; color: var(--primary); font-weight: 800;" id="fin-margin">0%</span>
+                        </div>
+                        <div style="font-size: 1.75rem;">💼</div>
+                    </div>
+                </div>
+
+                <!-- Operating Expenses Table -->
+                <div class="content-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Operating Expenses & Overhead</h3>
+                            <p style="font-size: 0.8125rem; color: var(--text-muted);">Track warehouse rent, logistics partner costs, packaging, and advertising.</p>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.downloadFinancialReport('pnl')">📊 Download P&L CSV</button>
+                            <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.downloadFinancialReport('expenses')">📥 Download Expenses CSV</button>
+                            <button type="button" class="btn-adm btn-adm-primary" onclick="AdminApp.openAddExpenseModal()">+ Add New Expense</button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="adm-table">
+                            <thead>
+                                <tr>
+                                    <th>Expense Title</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Notes</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenses-table-body">
+                                <tr><td colspan="6" style="text-align: center; padding: 24px;">Loading expenses...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 15. ADMIN SECURITY & ACCOUNT SETTINGS
+                 ======================================================== -->
+            <section id="view-account" class="admin-view-panel" data-title="Admin Security & Account" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Administrator Credentials</h3>
+                        </div>
+
+                        <form onsubmit="AdminApp.saveAccountCredentials(event)">
+                            <div class="adm-form-group">
+                                <label class="adm-label">Current Authenticated User</label>
+                                <div style="font-weight: 700; font-size: 0.9375rem; color: #1E293B; padding: 6px 0;" id="acc-current-user">admin</div>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Change Username</label>
+                                <input type="text" id="acc-new-user" class="adm-input" required>
+                            </div>
+
+                            <div class="adm-form-group">
+                                <label class="adm-label">Administrator Email</label>
+                                <input type="email" id="acc-email" class="adm-input" placeholder="admin@furnicraft.com">
+                            </div>
+
+                            <div style="border-top: 1px solid var(--border); margin: 18px 0; padding-top: 18px;">
+                                <h4 style="font-weight: 700; font-size: 0.875rem; margin-bottom: 12px;">Change Password</h4>
+
+                                <div class="adm-form-group">
+                                    <label class="adm-label">Current Password *</label>
+                                    <input type="password" id="acc-curr-pass" class="adm-input" placeholder="Enter current password to verify" required>
+                                </div>
+
+                                <div class="adm-form-group">
+                                    <label class="adm-label">New Password (leave blank to keep unchanged)</label>
+                                    <input type="password" id="acc-new-pass" class="adm-input" placeholder="Min 6 characters">
+                                </div>
+
+                                <div class="adm-form-group">
+                                    <label class="adm-label">Confirm New Password</label>
+                                    <input type="password" id="acc-conf-pass" class="adm-input" placeholder="Repeat new password">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-adm btn-adm-primary">Save Account Settings</button>
+                        </form>
+                    </div>
+
+                    <!-- Audit Log Table -->
+                    <div class="content-card" style="margin-bottom: 0;">
+                        <div class="card-header-flex">
+                            <h3 style="font-weight: 800; font-size: 1.125rem;">Admin Activity Audit Trail</h3>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">Latest 25 Actions</span>
+                        </div>
+
+                        <div class="table-container" style="max-height: 480px; overflow-y: auto;">
+                            <table class="adm-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Timestamp</th>
+                                        <th>Action</th>
+                                        <th>Details</th>
+                                        <th>IP</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="audit-logs-table-body">
+                                    <tr><td colspan="5" style="text-align: center; padding: 24px;">Loading logs...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div> <!-- /.admin-body -->
+    </main>
+</div> <!-- /.admin-layout -->
+
+
+<!-- ========================================================
+     MODALS
+     ======================================================== -->
+
+<!-- 1. Product Modal -->
+<div id="product-modal" class="adm-modal-backdrop">
+    <div class="adm-modal">
+        <div class="adm-modal-header">
+            <h3 id="product-modal-title" style="font-weight: 800; font-size: 1.125rem;">Add New Furniture</h3>
+            <button type="button" class="adm-modal-close" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">&times;</button>
+        </div>
+        <form onsubmit="AdminApp.saveProductForm(event)" class="adm-modal-body">
+            <input type="hidden" id="prod-form-id">
+            
+            <div class="adm-form-group full">
+                <label class="adm-label">Furniture Name *</label>
+                <input type="text" id="prod-form-name" class="adm-input" placeholder="e.g. Scandinavian Solid Oak Dining Table" required>
+            </div>
+
+            <div class="adm-form-grid">
+                <div class="adm-form-group">
+                    <label class="adm-label">Category *</label>
+                    <select id="prod-form-cat" class="adm-select" required></select>
+                </div>
+                <div class="adm-form-group">
+                    <label class="adm-label">Unit of Measure</label>
+                    <input type="text" id="prod-form-unit" class="adm-input" value="Piece">
+                </div>
+            </div>
+
+            <div class="adm-form-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="adm-form-group">
+                    <label class="adm-label">Selling Price (₹) *</label>
+                    <input type="number" id="prod-form-price" class="adm-input" step="0.01" required>
+                </div>
+                <div class="adm-form-group">
+                    <label class="adm-label">Original / MRP (₹)</label>
+                    <input type="number" id="prod-form-orig-price" class="adm-input" step="0.01">
+                </div>
+                <div class="adm-form-group">
+                    <label class="adm-label">Cost Price (₹)</label>
+                    <input type="number" id="prod-form-cost" class="adm-input" step="0.01" placeholder="For P&L tracking">
+                </div>
+            </div>
+
+            <div class="adm-form-grid">
+                <div class="adm-form-group">
+                    <label class="adm-label">Stock Quantity *</label>
+                    <input type="number" id="prod-form-stock" class="adm-input" value="10" required>
+                </div>
+                <div class="adm-form-group">
+                    <label class="adm-label">Dimensions</label>
+                    <input type="text" id="prod-form-dims" class="adm-input" placeholder="e.g. 180cm x 90cm x 75cm">
+                </div>
+            </div>
+
+            <div class="adm-form-grid">
+                <div class="adm-form-group">
+                    <label class="adm-label">Material</label>
+                    <input type="text" id="prod-form-material" class="adm-input" placeholder="e.g. Teak Wood, Bouclé Fabric">
+                </div>
+                <div class="adm-form-group">
+                    <label class="adm-label">Colour</label>
+                    <input type="text" id="prod-form-color" class="adm-input" placeholder="e.g. Warm Walnut, Cream Beige">
+                </div>
+            </div>
+
+            <div class="adm-form-group full">
+                <label class="adm-label">Primary Image URL</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="prod-form-img" class="adm-input" placeholder="https://...">
+                    <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerUpload('products', 'prod-form-img')">📁 Upload</button>
+                </div>
+            </div>
+
+            <div class="adm-form-group full">
+                <label class="adm-label">Secondary / Lifestyle Image URL</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="prod-form-sec-img" class="adm-input" placeholder="https://...">
+                    <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerUpload('products', 'prod-form-sec-img')">📁 Upload</button>
+                </div>
+            </div>
+
+            <div class="adm-form-group full">
+                <label class="adm-label">Description</label>
+                <textarea id="prod-form-desc" class="adm-textarea" rows="3" placeholder="Detailed product narrative, craftsmanship and warranty specifications..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 20px; margin: 12px 0;">
+                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <input type="checkbox" id="prod-form-featured" style="accent-color: var(--primary);">
+                    <span style="font-size: 0.8125rem; font-weight: 600;">Featured Item</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <input type="checkbox" id="prod-form-bestseller" style="accent-color: var(--primary);">
+                    <span style="font-size: 0.8125rem; font-weight: 600;">Bestseller Tag</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                    <input type="checkbox" id="prod-form-new" style="accent-color: var(--primary);">
+                    <span style="font-size: 0.8125rem; font-weight: 600;">New Arrival</span>
+                </label>
+            </div>
+
+            <div class="adm-modal-footer">
+                <button type="button" class="btn-adm btn-adm-outline" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">Cancel</button>
+                <button type="submit" class="btn-adm btn-adm-primary">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 2. Category Modal -->
+<div id="category-modal" class="adm-modal-backdrop">
+    <div class="adm-modal" style="max-width: 520px;">
+        <div class="adm-modal-header">
+            <h3 id="cat-modal-title" style="font-weight: 800; font-size: 1.125rem;">Add Category</h3>
+            <button type="button" class="adm-modal-close" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">&times;</button>
+        </div>
+        <form onsubmit="AdminApp.saveCategoryForm(event)" class="adm-modal-body">
+            <input type="hidden" id="cat-form-id">
+            
+            <div class="adm-form-group">
+                <label class="adm-label">Category Name *</label>
+                <input type="text" id="cat-form-name" class="adm-input" placeholder="e.g. Living Room, Dining Room" required>
+            </div>
+
+            <div class="adm-form-group">
+                <label class="adm-label">Category Banner Image URL</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="cat-form-img" class="adm-input" placeholder="https://...">
+                    <button type="button" class="btn-adm btn-adm-outline" onclick="AdminApp.triggerUpload('products', 'cat-form-img')">📁 Upload</button>
+                </div>
+            </div>
+
+            <div class="adm-form-group">
+                <label class="adm-label">Description</label>
+                <textarea id="cat-form-desc" class="adm-textarea" rows="3" placeholder="Category highlights..."></textarea>
+            </div>
+
+            <div class="adm-modal-footer">
+                <button type="button" class="btn-adm btn-adm-outline" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">Cancel</button>
+                <button type="submit" class="btn-adm btn-adm-primary">Save Category</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 3. Order Manage Modal -->
+<div id="order-detail-modal" class="adm-modal-backdrop">
+    <div class="adm-modal">
+        <div class="adm-modal-header">
+            <h3 id="modal-order-id-title" style="font-weight: 800; font-size: 1.125rem;">Manage Order</h3>
+            <button type="button" class="adm-modal-close" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">&times;</button>
+        </div>
+        <form onsubmit="AdminApp.saveOrderStatusForm(event)" class="adm-modal-body">
+            <input type="hidden" id="manage-order-id">
+            
+            <div id="modal-order-cust-info" style="padding: 14px; background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 0.875rem;">
+                <!-- Customer info dynamically injected -->
+            </div>
+
+            <h4 style="font-weight: 700; font-size: 0.875rem; margin-bottom: 8px;">Ordered Items</h4>
+            <div id="modal-order-items" style="max-height: 200px; overflow-y: auto; margin-bottom: 16px;">
+                <!-- Items dynamically injected -->
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 16px;">
+                <span style="font-weight: 700;">Total Order Value:</span>
+                <span id="modal-order-total" style="font-weight: 800; font-size: 1.125rem; color: #1E293B;">₹0</span>
+            </div>
+
+            <div class="adm-form-grid">
+                <div class="adm-form-group">
+                    <label class="adm-label">Order Fulfillment Status</label>
+                    <select id="manage-order-status" class="adm-select">
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="adm-form-group">
+                    <label class="adm-label">Payment Collection Status</label>
+                    <select id="manage-payment-status" class="adm-select">
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Failed">Failed</option>
+                        <option value="Refunded">Refunded</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="adm-modal-footer">
+                <button type="button" class="btn-adm btn-adm-outline" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">Cancel</button>
+                <button type="submit" class="btn-adm btn-adm-primary">Update Order Status</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 4. Shipping Rate Modal -->
+<div id="shipping-modal" class="adm-modal-backdrop">
+    <div class="adm-modal" style="max-width: 480px;">
+        <div class="adm-modal-header">
+            <h3 id="ship-modal-title" style="font-weight: 800; font-size: 1.125rem;">Edit State Rate</h3>
+            <button type="button" class="adm-modal-close" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">&times;</button>
+        </div>
+        <form onsubmit="AdminApp.saveShippingForm(event)" class="adm-modal-body">
+            <input type="hidden" id="ship-rate-id">
+
+            <div class="adm-form-group">
+                <label class="adm-label">Standard Delivery Charge (₹) *</label>
+                <input type="number" id="ship-charge-input" class="adm-input" step="0.01" required>
+            </div>
+
+            <div class="adm-form-group">
+                <label class="adm-label">Cash on Delivery Additional Fee (₹)</label>
+                <input type="number" id="ship-cod-input" class="adm-input" step="0.01">
+            </div>
+
+            <div class="adm-form-group">
+                <label class="adm-label">Free Shipping Threshold (₹)</label>
+                <input type="number" id="ship-thresh-input" class="adm-input" step="0.01">
+            </div>
+
+            <div class="adm-form-group" style="flex-direction: row; align-items: center; gap: 8px; margin-top: 10px;">
+                <input type="checkbox" id="ship-enabled-toggle" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                <label for="ship-enabled-toggle" class="adm-label" style="cursor: pointer;">Enable Shipping to this State</label>
+            </div>
+
+            <div class="adm-modal-footer">
+                <button type="button" class="btn-adm btn-adm-outline" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">Cancel</button>
+                <button type="submit" class="btn-adm btn-adm-primary">Save Rate</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 5. Expense Modal -->
+<div id="expense-modal" class="adm-modal-backdrop">
+    <div class="adm-modal" style="max-width: 520px;">
+        <div class="adm-modal-header">
+            <h3 style="font-weight: 800; font-size: 1.125rem;">Record Operating Expense</h3>
+            <button type="button" class="adm-modal-close" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">&times;</button>
+        </div>
+        <form onsubmit="AdminApp.saveExpenseForm(event)" class="adm-modal-body">
+            <div class="adm-form-group">
+                <label class="adm-label">Expense Title *</label>
+                <input type="text" id="expense-form-title" class="adm-input" placeholder="e.g. Warehouse Rent, Meta Ad Campaign" required>
+            </div>
+
+            <div class="adm-form-grid">
+                <div class="adm-form-group">
+                    <label class="adm-label">Category</label>
+                    <select id="expense-form-category" class="adm-select">
+                        <option value="Rent">Warehouse & Rent</option>
+                        <option value="Marketing">Advertising & Marketing</option>
+                        <option value="Logistics">Shipping & Logistics</option>
+                        <option value="Packaging">Packaging Materials</option>
+                        <option value="Salaries">Staff Salaries</option>
+                        <option value="Utilities">Utilities & Software</option>
+                        <option value="Other">Other Expenses</option>
+                    </select>
+                </div>
+                <div class="adm-form-group">
+                    <label class="adm-label">Amount (₹) *</label>
+                    <input type="number" id="expense-form-amount" class="adm-input" step="0.01" required>
+                </div>
+            </div>
+
+            <div class="adm-form-group">
+                <label class="adm-label">Expense Date *</label>
+                <input type="date" id="expense-form-date" class="adm-input" required>
+            </div>
+
+            <div class="adm-form-group">
+                <label class="adm-label">Description / Invoice Notes</label>
+                <textarea id="expense-form-desc" class="adm-textarea" rows="2" placeholder="Optional notes..."></textarea>
+            </div>
+
+            <div class="adm-modal-footer">
+                <button type="button" class="btn-adm btn-adm-outline" onclick="this.closest('.adm-modal-backdrop').classList.remove('active')">Cancel</button>
+                <button type="submit" class="btn-adm btn-adm-primary">Save Expense</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal click outside backdrop to close -->
+<script>
+document.querySelectorAll('.adm-modal-backdrop').forEach(modal => {
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.remove('active');
+        }
+    });
+});
+</script>
+
+<!-- Master Admin Application Controller -->
+<script src="/admin/assets/js/admin.js"></script>
+
+
+    <!-- ========================================================
+         POLICY PREVIEW MODAL
+         ======================================================== -->
+    <div id="policy-preview-modal" class="admin-modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: #FFFFFF; width: 100%; max-width: 800px; max-height: 85vh; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);">
+            <div style="padding: 16px 24px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; background: #F8FAFC;">
+                <div>
+                    <span style="font-size: 0.75rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Storefront Live Preview</span>
+                    <h3 id="modal-policy-title" style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin-top: 2px;">Policy Title</h3>
+                </div>
+                <button type="button" class="btn-adm btn-adm-sm btn-adm-outline" onclick="AdminApp.closePolicyPreviewModal()">✕ Close</button>
+            </div>
+            <div id="modal-policy-body" style="padding: 24px 30px; overflow-y: auto; font-family: 'Plus Jakarta Sans', sans-serif; color: #334155; line-height: 1.8;">
+                <!-- Policy content rendered here -->
+            </div>
+            <div style="padding: 14px 24px; border-top: 1px solid #E2E8F0; background: #F8FAFC; display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn-adm btn-adm-sm btn-adm-outline" onclick="AdminApp.closePolicyPreviewModal()">Close Preview</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
