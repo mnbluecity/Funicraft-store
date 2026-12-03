@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | FurniCraft</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="brand-logo">
+                <span class="brand-icon">F</span>
+                <span>Furni<span class="text-yellow">Craft</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/pages/products.html" class="nav-link">Shop</a>
+                <a href="/pages/my-orders.html" class="nav-link">My Orders</a>
+                <a href="/pages/my-account.html" class="nav-link">My Account</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="/pages/cart.html" class="action-icon-btn" title="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="badge-count cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 24px 80px;">
+        <div class="flex-between" style="flex-wrap: wrap; gap: 16px; margin-bottom: 32px;">
+            <div>
+                <h1 style="font-family: var(--font-serif); font-size: 2.25rem;">My Saved Furniture</h1>
+                <p style="color: var(--text-secondary); margin-top: 4px;">Items you've bookmarked to furnish your dream spaces.</p>
+            </div>
+            <a href="/pages/products.html" class="btn btn-outline">Explore More Pieces</a>
+        </div>
+
+        <div id="wishlist-grid" class="products-grid">
+            <!-- Dynamically populated from Wishlist -->
+        </div>
+
+        <div id="wishlist-empty-state" style="display: none; text-align: center; padding: 80px 20px; background: #FFFFFF; border-radius: 12px; border: 1px dashed var(--border-light);">
+            <div style="font-size: 3rem; margin-bottom: 12px;">♥</div>
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">Your Wishlist is Empty</h3>
+            <p style="color: #6B7280; max-width: 400px; margin: 0 auto 20px;">Save your favorite furniture items by tapping the heart icon on any card.</p>
+            <a href="/pages/products.html" class="btn btn-primary">Discover Catalogue</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center" style="font-size: 0.875rem;">
+            © 2026 FurniCraft Furniture Co. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+    <script>
+        function renderWishlist() {
+            const list = Wishlist.get();
+            const grid = document.getElementById('wishlist-grid');
+            const empty = document.getElementById('wishlist-empty-state');
+
+            if (list.length === 0) {
+                grid.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            empty.style.display = 'none';
+
+            grid.innerHTML = list.map(p => `
+                <div class="product-card">
+                    <a href="/pages/product-details.html?id=${p.product_id}" class="product-thumb-wrap">
+                        <img src="${p.image_url}" alt="${p.product_name}" onerror="handleImgError(this)">
+                    </a>
+                    <button type="button" class="wishlist-btn active" onclick="removeFromWishlist(${p.product_id})" title="Remove">
+                        ✕
+                    </button>
+                    <div class="product-info">
+                        <span class="product-category">${p.category_name}</span>
+                        <h3 class="product-name">
+                            <a href="/pages/product-details.html?id=${p.product_id}">${p.product_name}</a>
+                        </h3>
+                        <div class="product-price-row">
+                            <span class="current-price">${formatPrice(p.price)}</span>
+                        </div>
+                        <div class="product-action-row">
+                            <button type="button" class="btn btn-primary btn-block" onclick="moveToCart(${JSON.stringify(p).replace(/"/g, '&quot;')})">
+                                Move to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function removeFromWishlist(id) {
+            let list = Wishlist.get();
+            list = list.filter(i => i.product_id !== id);
+            Wishlist.save(list);
+            renderWishlist();
+        }
+
+        function moveToCart(product) {
+            Cart.add(product);
+            removeFromWishlist(product.product_id);
+        }
+
+        document.addEventListener('DOMContentLoaded', renderWishlist);
+    </script>
+</body>
+</html>
