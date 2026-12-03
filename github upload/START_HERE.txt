@@ -1,0 +1,102 @@
+FURNICRAFT - UPLOAD THIS WHOLE FOLDER TO GITHUB, THEN CONNECT TO VERCEL
+=======================================================================
+
+Upload the files INSIDE this folder (vercel.json must be at the GitHub repo root).
+Do not upload the parent "nitesh" folder.
+
+
+A) DELETE THE OLD VERCEL PROJECT (optional but cleaner)
+-------------------------------------------------------
+1. Open https://vercel.com/dashboard
+2. Open the old furniturestore project
+3. Settings -> General -> scroll down -> Delete Project
+   (Your Neon database is NOT deleted. Products stay in Neon.)
+
+
+B) CREATE A NEW GITHUB REPOSITORY
+---------------------------------
+1. Open https://github.com/new
+2. Repository name example: furnicraft-store
+3. Public or Private, then Create repository
+4. Upload ALL files from this "github upload" folder
+   (vercel.json, requirements.txt, api, backend, frontend, migrations, ...)
+
+GitHub website upload:
+- Click "uploading an existing file"
+- Drag every file and folder from "github upload"
+- Commit
+
+OR GitHub Desktop:
+- Add this "github upload" folder as the repo
+- Publish
+
+
+C) CREATE A NEW VERCEL PROJECT
+------------------------------
+1. Open https://vercel.com/new
+2. Import the new GitHub repository
+3. Framework Preset: Other
+4. Root Directory: leave blank (repo root)
+5. BEFORE you click Deploy, add Environment Variables (section D)
+6. Click Deploy
+
+
+D) ENVIRONMENT VARIABLES TO ADD IN VERCEL  (YES, ADD THEM AGAIN)
+----------------------------------------------------------------
+Old Vercel env vars are deleted with the old project.
+Add these in: Vercel project -> Settings -> Environment Variables
+Apply to Production, Preview, and Development.
+
+REQUIRED (add these 4):
+
+1) DATABASE_URL
+   Value = your Neon pooled connection string
+   Get it from: https://console.neon.tech -> your project -> Connection details
+   Use the POOLED / pooler URL.
+   It looks like:
+   postgresql://USER:PASSWORD@ep-xxxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require
+
+2) SECRET_KEY
+   Paste this value:
+   e705aba3ae9cd2cf81d017e8c8427bd8743313bde317048a07f2ae7fb43b6187
+
+3) PGSSLMODE
+   require
+
+4) FLASK_ENV
+   production
+
+RECOMMENDED:
+
+5) SESSION_COOKIE_SECURE
+   true
+
+OPTIONAL (only if you use that feature):
+
+6) CLOUDINARY_CLOUD_NAME
+7) CLOUDINARY_API_KEY
+8) CLOUDINARY_API_SECRET
+   Needed only if you upload product images from Admin on Vercel.
+
+9) RAZORPAY_KEY_ID
+10) RAZORPAY_KEY_SECRET
+    Needed only for Razorpay card gateway.
+    Cash on Delivery and Direct UPI work WITHOUT Razorpay.
+
+11) ADMIN_SESSION_SECRET
+    Any secret word for the admin panel.
+
+
+E) AFTER DEPLOY, TEST
+---------------------
+1. Open: https://YOUR-PROJECT.vercel.app/api/health
+   You should see: "version": "2.5.1-production"
+   and database engine PostgreSQL, connected true.
+
+2. Open the store, add a product to cart, checkout, Place Order & Pay.
+
+3. Admin login: https://YOUR-PROJECT.vercel.app/admin/login
+
+
+If health shows SQLite instead of PostgreSQL, DATABASE_URL is missing or wrong.
+If Place Order fails, copy the /api/health JSON and check Vercel -> Deployments -> Logs.
